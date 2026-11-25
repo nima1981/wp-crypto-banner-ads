@@ -56,7 +56,7 @@ The plugin warns you on the Plugins screen if a requirement is missing.
 
    **The slot value is a size filter, not a CSS size.** It must be one of the configured sizes — by default `728x90`, `320x100`, `300x250`, `336x280`, `250x250`, `160x600`, `300x600`, `970x250` — and a banner of exactly those pixels will fill it. A slot that is blank, misspelled or no longer configured renders nothing at all, and the endpoint answers HTTP 400 (the loader logs a console warning in that case). Add your own sizes under **Settings → Uploads → Allowed sizes**; they then appear in the snippet picker, the upload form and the widget.
 
-4. **Swap provider (optional).** One field holds the provider's complete embed code, pasted exactly as they give it. It ships pre-filled with the ChangeNOW embed, so it works without any setup. The only thing the plugin changes is `{ADDRESS}`: it becomes that banner's own deposit address, which no visitor could type in by hand. No URL detection, no wrapping, no height setting — whatever you paste is what renders. Type `none` to show no widget.
+4. **Swap provider (optional, opt-in).** One field holds the provider's widget URL (the iframe `src`), with `{ADDRESS}` as the placeholder for the banner's own deposit address — which no visitor could type in by hand. The plugin builds the iframe itself and loads the provider's connector script from a fixed, whitelisted URL; no arbitrary markup is accepted or rendered. External top-up services (the swap widget and the QR image) load from third parties that see a visitor's IP and the banner address, so they are **off by default** — enable them under **Settings → Top-up page → “Load external top-up services”** only if you accept sharing that data. Type `none` to hide the widget.
 5. **Cron.** WP-Cron only runs on traffic. For a quiet site add a real cron job:
 
    ```
@@ -209,10 +209,18 @@ Amounts are integers in satoshis. Each click also records the dollar price it wa
 
 ---
 
+## External services
+
+The plugin talks to a few third-party services. They see a visitor's IP address and/or the site's banner payment addresses, so the swap widget and QR image are **opt-in** (off by default under **Settings → Top-up page → “Load external top-up services”**), and the payment price/confirmation polling is on by default because it is required to run the plugin:
+
+- **mempool.space** — the payment and price API the plugin polls (mempool, balance, BTC/USD price). Terms of use and privacy policy are published by mempool.space; see their site for current links (https://mempool.space/about). The plugin sends the site's home URL in the User-Agent and only ever reads public chain data for the watch-only addresses it derives; no browsing data is sent.
+- **ChangeNOW** — optional swap widget (off by default). If enabled, the widget iframe and its connector script load from changenow.io and send the visitor to ChangeNOW's own service, which has its own terms and privacy policy (https://changenow.io/terms-of-use, https://changenow.io/privacy-policy). The banner's payment address is passed to it as the top-up destination.
+- **QR Server** (`api.qrserver.com`) — optional QR image generator (off by default). It receives the banner's `bitcoin:` address to render a QR code.
+
 ## Known limits
 
-- **The swap provider is one pasted embed.** The field holds the provider's code verbatim, including the `link_id` inside it — the shipped default carries the maintainer's id so a fresh install works, and you change it by editing the text. Nothing is sanitised or rewritten beyond the `{ADDRESS}` substitution, so the field is administrator-only.
-- **QR images come from an external service by default** (`api.qrserver.com`) because a bundled QR encoder would be far more code than the rest of the plugin. The code encodes a `bitcoin:` URI, so a wallet app can scan it directly. The address is public information; change the template to your own endpoint, or type `none` to hide it — the page still has a copy button and an “Open in wallet” link.
+- **The swap provider is one URL, opt-in.** The field holds the provider's widget URL (the iframe `src`), and the plugin builds the iframe itself and loads the provider's connector script from a fixed, whitelisted URL. No arbitrary markup is accepted or rendered. The `link_id` sits inside the URL; the shipped default carries the maintainer's id, and you change it by editing the text. The widget and the QR image load only after you enable “Load external top-up services”, because they share the visitor's IP and the banner address with the provider.
+- **QR images come from an external service when enabled** (`api.qrserver.com`) because a bundled QR encoder would be far more code than the rest of the plugin. The code encodes a `bitcoin:` URI, so a wallet app can scan it directly. The address is public information; change the template to your own endpoint, or type `none` to hide it — the page still has a copy button and an “Open in wallet” link.
 - **REST must be reachable.** If a security plugin blocks `/wp-json/`, the snippet cannot fetch banners.
 - **Animated GIFs are flattened** to PNG on upload.
 - **Public uploads can be spammed** with unpaid banners. Rate limiting is per hashed IP (5/hour by default); combine with approval and, if needed, a Cloudflare rule on the upload page.

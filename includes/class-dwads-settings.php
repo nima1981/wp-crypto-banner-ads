@@ -115,13 +115,22 @@ final class DWADS_Settings {
 			'click_base'               => 'ads-go',
 			'manage_base'              => 'ads/manage',
 			// Top up.
-			// One field holds the swap provider's complete embed code, pasted as
-			// given. Nothing is detected or wrapped: whatever is here is what
-			// prints, with {ADDRESS} swapped for the banner's deposit address.
+			// One field holds the swap provider's widget URL, with {ADDRESS} as the
+			// placeholder for the banner's deposit address. The plugin builds the
+			// iframe itself and enqueues the provider's connector script, so no
+			// arbitrary markup is accepted or rendered.
 			// Empty falls back to the shipped default; "none" hides the widget.
-			'exchange_widget'          => '<iframe id="iframe-widget" src="https://changenow.io/embeds/exchange-widget/v2/widget.html?FAQ=true&amount=0.01&amountFiat=6.50&backgroundColor=FFFFFF&darkMode=false&from=xmr&fromFiat=usd&horizontal=false&isFiat&lang=en-US&link_id=bc1c9b656c7061&locales=true&logo=false&primaryColor=00C26F&to=btc&toFiat=eth&toTheMoon=true&topUpAddress={ADDRESS}&topUpCurrency=btc&topUpExtraId&topUpMode=true&topUpNetwork=btc" style="height:356px;width:100%;border:none" title="ChangeNOW widget"></iframe>'
-				. "\n" . '<script defer src="https://changenow.io/embeds/exchange-widget/v2/stepper-connector.js"></script>', // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- optional swap-widget embed the site owner configures (documented service)
-			'qr_service'               => 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=8&data=bitcoin:{ADDRESS}',
+			// Both the swap widget and the external QR service load third-party
+			// content that sees a visitor's IP and the banner address, so they
+			// render only when the site owner has opted in (Guidelines 7 & 9).
+			'exchange_widget'          => '',
+			'qr_service'               => '',
+			'allow_external_topup'     => 0,
+			// Provider connector script(s) loaded alongside the widget. Fixed by the
+			// plugin (not user input) so arbitrary scripts are never accepted.
+			'widget_connector_scripts' => array(
+				'https://changenow.io/embeds/exchange-widget/v2/stepper-connector.js',
+			),
 			// Housekeeping.
 			'notify_admin_uploads'     => 1,
 			'delete_data_on_uninstall' => 0,
@@ -337,26 +346,74 @@ final class DWADS_Settings {
 	 * @return array{0:string,1:string}
 	 */
 	/**
-	 * The swap provider embed, or an empty string when it should not render.
+	 * The swap provider widget URL, or an empty string when it should not render.
+	 *
+	 * Only rendered when the site owner has opted in to external top-up services
+	 * (the widget loads third-party content that sees a visitor's IP and the
+	 * banner address).
 	 *
 	 * @return string
 	 */
 	public static function exchange_template() {
+		if ( ! self::allow_external_topup() ) {
+			return '';
+		}
 		$value = trim( (string) self::get( 'exchange_widget' ) );
-		if ( 0 === strcasecmp( $value, 'none' ) ) {
+		if ( '' === $value || 0 === strcasecmp( $value, 'none' ) ) {
 			return '';
 		}
 		return $value;
 	}
 
 	/**
+	 * Whether third-party top-up services (swap widget, external QR) may load.
+	 *
+	 * These render external content that observes a visitor's IP address and the
+	 * banner's payment address, so they are opt-in only (Guidelines 7 & 9).
+	 *
+	 * @return bool
+	 */
+	public static function allow_external_topup() {
+		return (bool) self::get( 'allow_external_topup', 0 );
+	}
+
+	/**
+	 * Connector scripts to load alongside the swap widget.
+	 *
+	 * Fixed URLs shipped with the plugin, never user input, so no arbitrary
+	 * script is accepted or rendered.
+	 *
+	 * @return string[]
+	 */
+	public static function widget_connector_scripts() {
+		$scripts = self::get( 'widget_connector_scripts', array() );
+		if ( ! is_array( $scripts ) ) {
+			return array();
+		}
+		$out = array();
+		foreach ( $scripts as $url ) {
+			$url = esc_url_raw( (string) $url );
+			if ( '' !== $url ) {
+				$out[] = $url;
+			}
+		}
+		return $out;
+	}
+
+	/**
 	 * QR image template, or an empty string when disabled.
+	 *
+	 * The external QR service also sees the visitor's IP and the address, so it
+	 * only renders when the site owner has opted in.
 	 *
 	 * @return string
 	 */
 	public static function qr_template() {
+		if ( ! self::allow_external_topup() ) {
+			return '';
+		}
 		$value = trim( (string) self::get( 'qr_service' ) );
-		if ( 0 === strcasecmp( $value, 'none' ) ) {
+		if ( '' === $value || 0 === strcasecmp( $value, 'none' ) ) {
 			return '';
 		}
 		return $value;
@@ -436,11 +493,17 @@ final class DWADS_Settings {
 	 * @return array Empty when the link should not be shown.
 	 */
 	public static function fund_link( $overrides = array() ) {
-		$mode = isset( $overrides['mode'] ) ? strtolower( trim( (string) $overrides['mode'] ) ) : '';
-		if ( 'off' === $mode ) {
+		// The site setting is the master switch: a public request may turn the
+		// fund link off or adjust its presentation, but can never force it on
+		// when the admin has disabled it. Otherwise any visitor could request
+		// fund=on and obtain a banner's management URL even when the site owner
+		// keeps those pages private.
+		if ( ! (bool) self::get( 'fund_link_enabled', 1 ) ) {
 			return array();
 		}
-		if ( 'on' !== $mode && ! (bool) self::get( 'fund_link_enabled', 1 ) ) {
+
+		$mode = isset( $overrides['mode'] ) ? strtolower( trim( (string) $overrides['mode'] ) ) : '';
+		if ( 'off' === $mode ) {
 			return array();
 		}
 

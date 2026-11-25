@@ -554,12 +554,16 @@ final class DWADS_Admin {
 
 		echo '<h2 class="title">' . esc_html__( 'Top-up page', 'crypto-banner-ads' ) . '</h2>';
 		echo '<table class="form-table" role="presentation">';
-		self::field_textarea(
+		self::field_checkbox(
+			'allow_external_topup',
+			__( 'Load external top-up services', 'crypto-banner-ads' ),
+			__( 'The swap widget and the QR image load from third-party providers (ChangeNOW, QR Server) that see a visitor\'s IP address and this banner\'s payment address. Off by default; the management page still works with the copy button and the “Open in wallet” link. Turn on only if you accept sharing that data with those providers.', 'crypto-banner-ads' )
+		);
+		self::field_text(
 			'exchange_widget',
-			__( 'Swap provider embed', 'crypto-banner-ads' ),
-			__( 'Paste the complete embed code your swap provider gives you, exactly as they give it — iframe, script tag, whatever is in it. It is printed as pasted; the plugin does not detect a URL or wrap anything around it, so any provider works. The one thing it changes is {ADDRESS}, which becomes that banner\'s deposit address (each banner has its own, so it cannot be typed in by hand). Type none to show no widget. This is an administrator-only field and its contents are trusted as given.', 'crypto-banner-ads' ),
-			DWADS_Settings::exchange_template(),
-			10
+			__( 'Swap provider widget URL', 'crypto-banner-ads' ),
+			__( 'Paste the widget URL (the iframe src) your swap provider gives you, with {ADDRESS} as the placeholder for the banner\'s deposit address — each banner has its own address, so it cannot be typed in by hand. The plugin builds the iframe itself and loads the provider\'s connector script from a fixed, whitelisted URL. Type none to show no widget. This is an administrator-only field.', 'crypto-banner-ads' ),
+			DWADS_Settings::exchange_template()
 		);
 		self::field_text( 'qr_service', __( 'QR image template', 'crypto-banner-ads' ), __( 'Use {ADDRESS} as the placeholder. An empty field uses the default service; type none to hide the QR code.', 'crypto-banner-ads' ) );
 		echo '</table>';
@@ -701,7 +705,7 @@ final class DWADS_Admin {
 
 		$new['click_price_usd'] = number_format( max( 0.000001, (float) $scalar( 'click_price_usd', '0.02' ) ), 6, '.', '' );
 
-		foreach ( array( 'approval_required', 'target_new_tab', 'credit_mempool', 'record_impressions', 'notify_admin_uploads', 'notify_advertiser', 'ad_label_enabled', 'auto_fit_uploads', 'footer_link_enabled', 'footer_link_new_tab', 'fund_link_enabled', 'fund_link_new_tab', 'credit_enabled', 'delete_data_on_uninstall' ) as $flag ) {
+		foreach ( array( 'approval_required', 'target_new_tab', 'credit_mempool', 'record_impressions', 'notify_admin_uploads', 'notify_advertiser', 'ad_label_enabled', 'auto_fit_uploads', 'footer_link_enabled', 'footer_link_new_tab', 'fund_link_enabled', 'fund_link_new_tab', 'credit_enabled', 'allow_external_topup', 'delete_data_on_uninstall' ) as $flag ) {
 			$new[ $flag ] = empty( $input[ $flag ] ) ? 0 : 1;
 		}
 
@@ -780,15 +784,17 @@ final class DWADS_Admin {
 		}
 		$new['qr_service'] = $qr;
 
-		// One field holds the provider's embed. It may be markup, so kses and
-		// esc_url_raw would both destroy it: this is an administrator-only setting
-		// and is stored as pasted. Control characters are still stripped.
+		// The widget is a provider URL, not an embed: it is sanitised as a URL so
+		// no arbitrary script or markup is ever stored or rendered. The plugin
+		// builds the iframe and loads the connector script from fixed whitelisted
+		// URLs. {ADDRESS} is required so the widget knows where to send funds.
 		$widget = trim( (string) $scalar( 'exchange_widget', '' ) );
 		if ( '' !== $widget && 0 !== strcasecmp( $widget, 'none' ) ) {
 			$widget = preg_replace( '/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/', '', $widget );
+			$widget = esc_url_raw( $widget );
 
-			if ( false === strpos( $widget, '{ADDRESS}' ) ) {
-				$errors[] = __( 'The swap provider embed must contain {ADDRESS}, or the widget cannot know where to send the funds. The previous value was kept.', 'crypto-banner-ads' );
+			if ( '' === $widget || false === strpos( $widget, '{ADDRESS}' ) ) {
+				$errors[] = __( 'The swap provider widget URL must be a valid URL containing {ADDRESS}, or the widget cannot know where to send the funds. The previous value was kept.', 'crypto-banner-ads' );
 				$widget   = isset( $current['exchange_widget'] ) ? (string) $current['exchange_widget'] : '';
 			}
 		}

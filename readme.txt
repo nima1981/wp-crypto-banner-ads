@@ -4,7 +4,7 @@ Tags: banner ads, advertising, bitcoin, pay per click, monetization
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.9.6
+Stable tag: 1.9.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,11 +95,11 @@ The plugin is deliberately strict. A click only bills after the banner was actua
 
 = What data is sent where? =
 
-* **mempool.space** — the plugin asks the public API for the current BTC/USD price and to check the status of payments to the banners' addresses.
-* **QR code service** (configurable, default `api.qrserver.com`) — generates the payment QR image shown to advertisers.
-* **Swap widget** (optional) — if you configure one, its embed code renders in the advertiser's payment area so they can pay in other coins or fiat; the provider's own page handles the conversion.
+* **mempool.space** — the plugin asks the public API for the current BTC/USD price and to check the status of payments to the banners' addresses. The site's home URL is sent in the User-Agent, and only public chain data for the watch-only addresses it derives is read. mempool.space publishes its own terms and privacy policy (see https://mempool.space/about).
+* **QR code service** (configurable, optional, off by default — `api.qrserver.com`) — generates the payment QR image shown to advertisers when the site owner enables external top-up services.
+* **Swap widget** (optional, off by default) — if you enable it, the provider's widget URL renders in the advertiser's payment area so they can pay in other coins or fiat; the provider's own page handles the conversion and has its own terms and privacy policy (e.g. ChangeNOW: https://changenow.io/terms-of-use, https://changenow.io/privacy-policy).
 
-No cookies are set. Impression/click data stays in your own database. No data is ever sold.
+The swap widget and QR image share a visitor's IP address and the banner's payment address with those providers, so they are **opt-in only** (Settings → Top-up page → “Load external top-up services”, off by default). No cookies are set. Impression/click data stays in your own database. No data is ever sold.
 
 = Can I turn the credit line off? =
 
@@ -116,6 +116,12 @@ No. It is an advertising system. It never uses visitors' CPU, has no mining code
 3. Mobile view — the same slots reflow to phone-sized banners automatically.
 
 == Changelog ==
+
+= 1.9.7 =
+* The swap widget now takes a provider widget URL instead of a pasted embed; the plugin builds the iframe and loads the connector script from a fixed, whitelisted URL (no arbitrary markup).
+* External top-up services (swap widget and QR image) are now opt-in and off by default, under Settings → Top-up page → “Load external top-up services”.
+* Security hardening: sanitized server-input reads and made the fund link's site setting the master switch so a public request cannot force a banner's management URL when it is disabled.
+* New “External services” FAQ section with mempool.space and ChangeNOW terms/privacy links.
 
 = 1.9.6 =
 * Diagnostics now measure the same-site Referer instead of trusting it. A click refused by the viewability or gesture check while a Referer from your own site was present is logged with a reason ending in `_ref` (`not_seen_ref`, `no_gesture_ref`) and still not billed. The Diagnostics screen shows, for the last 24 hours, how many such clicks occurred against how many were charged, so the decision to accept the signal can be made on evidence.
@@ -163,7 +169,7 @@ No. It is an advertising system. It never uses visitors' CPU, has no mining code
 * No free clicks: a click is billed even when the balance cannot cover it, so a dust balance stops serving instead of giving away impressions.
 
 = 1.7.0 =
-* One swap-provider field: paste the provider's complete embed code and it renders with the banner's address substituted. No wrapper, no token system.
+* One swap-provider field: paste the provider's widget URL and it renders with the banner's address substituted. The plugin builds the iframe and loads the connector script from a fixed, whitelisted URL — no arbitrary markup. Opt-in via “Load external top-up services”.
 
 = 1.6.0 =
 * Swap-widget consolidation and settings cleanup.

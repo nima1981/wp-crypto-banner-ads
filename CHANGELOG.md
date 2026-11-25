@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.9.7
+- **Swap widget now takes a URL, not a pasted embed.** The setting holds the
+  provider's widget URL (the iframe src); the plugin builds the iframe itself
+  and loads the provider's connector script from a fixed, whitelisted URL via
+  `wp_enqueue_script()`. No arbitrary script or markup is accepted or rendered,
+  per the WordPress.org Plugins Directory guidelines.
+- **External top-up services are opt-in.** The swap widget and the QR image load
+  from third-party providers (ChangeNOW, QR Server) that see a visitor's IP and
+  the banner address, so they are off by default and only render after the site
+  owner enables **Settings → Top-up page → “Load external top-up services”**.
+- **Security hardening.** Sanitized the `$_SERVER` reads (Sec-Fetch headers,
+  User-Agent) and made the fund link's site setting the master switch, so a
+  public request can no longer force a banner's management URL when the site
+  owner has disabled the fund link.
+- **Docs.** Added an “External services” section to readme.txt and README.md
+  with mempool.space and ChangeNOW terms/privacy links.
+
 ## 1.9.6
 - **The same-site Referer is now measured, not trusted.** 1.9.5 briefly let it
   satisfy the viewability and gesture gates. That is reverted: billing

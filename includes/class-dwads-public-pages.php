@@ -37,6 +37,9 @@ final class DWADS_Public_Pages {
 	/** @var bool Whether the upload form printed during this request. */
 	private static $upload_rendered = false;
 
+	/** Connector script URLs enqueued for the swap widget on standalone pages. */
+	private static $widget_connector = array();
+
 	/**
 	 * Hooks.
 	 *
@@ -620,13 +623,13 @@ final class DWADS_Public_Pages {
 	 * @return string
 	 */
 	/**
-	 * Print the swap provider's embed, with the banner address filled in.
+	 * Print the swap provider's widget, with the banner address filled in.
 	 *
-	 * The setting holds the provider's complete embed code, pasted as given. It is
-	 * printed unchanged apart from {ADDRESS}, which becomes the banner's deposit
-	 * address: one address per banner means it cannot be typed in by hand. No URL
-	 * detection, no wrapping, no height handling — whatever is pasted is what
-	 * renders, so switching providers is a copy-paste.
+	 * The setting holds the provider's widget URL, not a raw embed: the plugin
+	 * builds the iframe itself from that URL (with {ADDRESS} replaced by the
+	 * banner's deposit address, one address per banner so it cannot be typed in
+	 * by hand) and enqueues the provider's fixed connector script(s). No
+	 * arbitrary script or markup is accepted or rendered.
 	 *
 	 * @param array $banner Banner row.
 	 * @return string Markup, or an empty string when nothing should render.
@@ -637,21 +640,34 @@ final class DWADS_Public_Pages {
 			return '';
 		}
 
-		$template = (string) DWADS_Settings::exchange_template();
-		if ( '' === trim( $template ) ) {
+		$url = DWADS_Settings::exchange_template();
+		if ( '' === $url ) {
 			return '';
 		}
 
-		$snippet = str_replace(
-			array( '{{ADDRESS}}', '{ADDRESS}' ),
-			rawurlencode( $address ),
-			$template
-		);
+		$url = str_replace( array( '{{ADDRESS}}', '{ADDRESS}' ), rawurlencode( $address ), $url );
 
 		// A brace token nobody replaced must never reach the browser.
-		$snippet = preg_replace( '/\{\{?[A-Z_]{2,}\}?\}/', '', $snippet );
+		$url = preg_replace( '/\{\{?[A-Z_]{2,}\}?\}/', '', $url );
 
-		return '<div class="dwads-widget">' . $snippet . '</div>';
+		// The widget can render on the standalone management page, which never
+		// fires wp_footer/wp_head, so the enqueued connector scripts are captured
+		// and printed by page_shell(). wp_enqueue_script() is still used first so
+		// normal (theme) pages load them through the standard asset pipeline.
+		foreach ( DWADS_Settings::widget_connector_scripts() as $connector ) {
+			wp_enqueue_script(
+				'dwads-widget-connector-' . md5( $connector ),
+				$connector,
+				array(),
+				null,
+				true
+			);
+			self::$widget_connector[] = $connector;
+		}
+
+		return '<div class="dwads-widget">'
+			. '<iframe id="iframe-widget" src="' . esc_url( $url ) . '" style="height:356px;width:100%;border:none" title="' . esc_attr__( 'Swap widget', 'crypto-banner-ads' ) . '" loading="lazy"></iframe>'
+			. '</div>';
 	}
 
 	/**
@@ -902,6 +918,30 @@ final class DWADS_Public_Pages {
 			. '<div class="dwads-brand"><span>' . esc_html( $site ) . '</span><a href="' . esc_url( $home ) . '">← ' . esc_html__( 'Back to the site', 'crypto-banner-ads' ) . '</a></div>'
 			. '<div class="dwads-card"><h1>' . esc_html( $title ) . '</h1>' . $body . '</div>'
 			. self::credit_html()
+			. self::widget_connector_html()
 			. '</div></body></html>';
+	}
+
+	/**
+	 * Print connector scripts collected for the swap widget on a standalone page.
+	 *
+	 * Standalone pages never fire wp_footer, so scripts enqueued by
+	 * exchange_widget_html() would otherwise be dropped; this injects them as
+	 * fixed, whitelisted URLs (never user input).
+	 *
+	 * @return string
+	 */
+	private static function widget_connector_html() {
+		if ( empty( self::$widget_connector ) ) {
+			return '';
+		}
+		$out = '';
+		foreach ( array_unique( self::$widget_connector ) as $url ) {
+			$safe = esc_url( $url );
+			if ( '' !== $safe ) {
+				$out .= '<script defer src="' . $safe . '"></script>';
+			}
+		}
+		return $out;
 	}
 }

@@ -356,8 +356,8 @@ final class DWADS_Clicks {
 	 * @return bool
 	 */
 	public static function browser_headers_ok( $expect = 'fetch' ) {
-		$mode = isset( $_SERVER['HTTP_SEC_FETCH_MODE'] ) ? strtolower( trim( (string) $_SERVER['HTTP_SEC_FETCH_MODE'] ) ) : '';
-		$dest = isset( $_SERVER['HTTP_SEC_FETCH_DEST'] ) ? strtolower( trim( (string) $_SERVER['HTTP_SEC_FETCH_DEST'] ) ) : '';
+		$mode = isset( $_SERVER['HTTP_SEC_FETCH_MODE'] ) ? strtolower( trim( sanitize_text_field( wp_unslash( $_SERVER['HTTP_SEC_FETCH_MODE'] ) ) ) ) : '';
+		$dest = isset( $_SERVER['HTTP_SEC_FETCH_DEST'] ) ? strtolower( trim( sanitize_text_field( wp_unslash( $_SERVER['HTTP_SEC_FETCH_DEST'] ) ) ) ) : '';
 
 		if ( '' === $mode || '' === $dest ) {
 			return false;
@@ -521,7 +521,7 @@ final class DWADS_Clicks {
 		$reason = '';
 		$now    = gmdate( 'Y-m-d H:i:s' );
 		$ip     = self::client_ip();
-		$ua     = isset( $_SERVER['HTTP_USER_AGENT'] ) ? substr( (string) $_SERVER['HTTP_USER_AGENT'], 0, 400 ) : '';
+		$ua     = isset( $_SERVER['HTTP_USER_AGENT'] ) ? substr( sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ), 0, 400 ) : '';
 
 		$visitor_hash = self::visitor_hash( $banner['id'], $ip, $ua );
 		$ip_hash      = self::ip_hash( $ip );

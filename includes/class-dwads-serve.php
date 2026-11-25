@@ -143,7 +143,7 @@ final class DWADS_Serve {
 			return $reply;
 		}
 
-		$ua = isset( $_SERVER['HTTP_USER_AGENT'] ) ? (string) $_SERVER['HTTP_USER_AGENT'] : '';
+		$ua = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
 		if ( '' === trim( $ua ) ) {
 			return $reply;
 		}
@@ -221,7 +221,7 @@ final class DWADS_Serve {
 			return $empty;
 		}
 
-		$ua          = isset( $_SERVER['HTTP_USER_AGENT'] ) ? (string) $_SERVER['HTTP_USER_AGENT'] : '';
+		$ua          = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
 		$visitor     = DWADS_Clicks::visitor_hash( (int) $banner['id'], DWADS_Clicks::client_ip(), $ua );
 
 		$token = DWADS_Clicks::begin_impression( $banner, $site_id, $page_id, $visitor );
