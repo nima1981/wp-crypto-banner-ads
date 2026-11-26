@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.9.8
+- **Upgrade compatibility for existing installs.** The swap widget setting
+  previously stored the provider's full iframe embed. 1.9.7 moved to a bare
+  widget URL, which left existing installs showing the old iframe in the field.
+  1.9.8 reads a stored iframe/script tag and extracts the src URL, so a site
+  that upgraded from an earlier version shows and renders a clean URL with no
+  markup. The admin field also displays the URL directly regardless of the
+  external-services opt-in toggle.
+- **WordPress.org scan clean-up.** The 1.9.7 zip excluded hidden files
+  (`.gitignore`) that the directory scan rejects, and the swap-widget
+  connector script on the standalone management page now prints through
+  `wp_print_scripts()` from registered handles instead of a raw `<script>`
+  tag, satisfying the NonEnqueuedScript check.
+
 ## 1.9.7
 - **Swap widget now takes a URL, not a pasted embed.** The setting holds the
   provider's widget URL (the iframe src); the plugin builds the iframe itself
