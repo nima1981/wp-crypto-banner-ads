@@ -559,11 +559,11 @@ final class DWADS_Admin {
 			__( 'Load external top-up services', 'crypto-banner-ads' ),
 			__( 'The swap widget and the QR image load from third-party providers (ChangeNOW, QR Server) that see a visitor\'s IP address and this banner\'s payment address. Off by default; the management page still works with the copy button and the “Open in wallet” link. Turn on only if you accept sharing that data with those providers.', 'crypto-banner-ads' )
 		);
-		self::field_text(
+		self::field_text_value(
 			'exchange_widget',
 			__( 'Swap provider widget URL', 'crypto-banner-ads' ),
-			__( 'Paste the widget URL (the iframe src) your swap provider gives you, with {ADDRESS} as the placeholder for the banner\'s deposit address — each banner has its own address, so it cannot be typed in by hand. The plugin builds the iframe itself and loads the provider\'s connector script from a fixed, whitelisted URL. Type none to show no widget. This is an administrator-only field.', 'crypto-banner-ads' ),
-			DWADS_Settings::exchange_url_raw()
+			DWADS_Settings::exchange_url_raw(),
+			__( 'Paste the widget URL (the iframe src) your swap provider gives you, with {ADDRESS} as the placeholder for the banner\'s deposit address — each banner has its own address, so it cannot be typed in by hand. The plugin builds the iframe itself and loads the provider\'s connector script from a fixed, whitelisted URL. Type none to show no widget. This is an administrator-only field.', 'crypto-banner-ads' )
 		);
 		self::field_text( 'qr_service', __( 'QR image template', 'crypto-banner-ads' ), __( 'Use {ADDRESS} as the placeholder. An empty field uses the default service; type none to hide the QR code.', 'crypto-banner-ads' ) );
 		echo '</table>';
@@ -791,6 +791,18 @@ final class DWADS_Admin {
 		$widget = trim( (string) $scalar( 'exchange_widget', '' ) );
 		if ( '' !== $widget && 0 !== strcasecmp( $widget, 'none' ) ) {
 			$widget = preg_replace( '/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/', '', $widget );
+
+			// A pre-1.9.7 stored value was a full iframe/script embed. Extract the
+			// widget URL from it so saving normalises a legacy value to a URL,
+			// exactly as exchange_url_raw() does for display.
+			if ( false !== stripos( $widget, '<iframe' ) || false !== stripos( $widget, '<script' ) ) {
+				if ( preg_match( '/<iframe[^>]+src=["\x27]([^"\x27]+)["\x27]/i', $widget, $m ) ) {
+					$widget = $m[1];
+				} else {
+					$widget = '';
+				}
+			}
+
 			$widget = esc_url_raw( $widget );
 
 			if ( '' === $widget || false === strpos( $widget, '{ADDRESS}' ) ) {
@@ -1198,6 +1210,30 @@ final class DWADS_Admin {
 	 */
 	private static function field_text( $key, $label, $desc = '', $class = 'regular-text' ) {
 		$value = (string) DWADS_Settings::get( $key );
+		echo '<tr><th scope="row"><label for="dwads-' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label></th><td>';
+		echo '<input type="text" class="' . esc_attr( $class ) . '" id="dwads-' . esc_attr( $key ) . '" name="' . esc_attr( self::name( $key ) ) . '" value="' . esc_attr( $value ) . '" autocomplete="off" spellcheck="false">';
+		if ( $desc ) {
+			echo '<p class="description">' . esc_html( $desc ) . '</p>';
+		}
+		echo '</td></tr>';
+	}
+
+	/**
+	 * Text input row showing an explicit value rather than the raw stored option.
+	 *
+	 * Used where the stored value may be in a legacy format and should be
+	 * displayed normalised (e.g. the swap widget, which pre-1.9.7 kept a full
+	 * iframe embed; we show just the widget URL).
+	 *
+	 * @param string $key   Setting key.
+	 * @param string $label Label.
+	 * @param string $value Value to display.
+	 * @param string $desc  Description.
+	 * @param string $class Extra class.
+	 * @return void
+	 */
+	private static function field_text_value( $key, $label, $value, $desc = '', $class = 'regular-text' ) {
+		$value = (string) $value;
 		echo '<tr><th scope="row"><label for="dwads-' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label></th><td>';
 		echo '<input type="text" class="' . esc_attr( $class ) . '" id="dwads-' . esc_attr( $key ) . '" name="' . esc_attr( self::name( $key ) ) . '" value="' . esc_attr( $value ) . '" autocomplete="off" spellcheck="false">';
 		if ( $desc ) {
