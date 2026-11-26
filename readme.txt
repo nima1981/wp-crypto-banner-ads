@@ -4,7 +4,7 @@ Tags: banner ads, advertising, bitcoin, pay per click, monetization
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.9.8
+Stable tag: 1.9.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,9 @@ No. It is an advertising system. It never uses visitors' CPU, has no mining code
 3. Mobile view — the same slots reflow to phone-sized banners automatically.
 
 == Changelog ==
+
+= 1.9.9 =
+* The swap widget field now shows the provider URL on upgraded installs, and saving once migrates a pre-1.9.7 stored iframe embed to a plain URL in the database.
 
 = 1.9.8 =
 * Upgrade compatibility: the swap widget setting now also accepts a stored pre-1.9.7 iframe embed, extracting the src URL so existing installs show and render a clean URL after upgrading.

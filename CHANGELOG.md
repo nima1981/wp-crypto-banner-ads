@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.9
+- **Swap widget field shows a URL on upgraded installs.** The settings field is
+  rendered through a dedicated value-aware helper that displays the normalized
+  widget URL (extracted from a pre-1.9.7 iframe embed if one is stored) instead
+  of the raw option; saving once also migrates a legacy iframe value to a plain
+  URL in the database.
+
 ## 1.9.8
 - **Upgrade compatibility for existing installs.** The swap widget setting
   previously stored the provider's full iframe embed. 1.9.7 moved to a bare
