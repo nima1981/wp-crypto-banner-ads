@@ -563,7 +563,7 @@ final class DWADS_Admin {
 			'exchange_widget',
 			__( 'Swap provider widget URL', 'crypto-banner-ads' ),
 			__( 'Paste the widget URL (the iframe src) your swap provider gives you, with {ADDRESS} as the placeholder for the banner\'s deposit address — each banner has its own address, so it cannot be typed in by hand. The plugin builds the iframe itself and loads the provider\'s connector script from a fixed, whitelisted URL. Type none to show no widget. This is an administrator-only field.', 'crypto-banner-ads' ),
-			DWADS_Settings::exchange_template()
+			DWADS_Settings::exchange_url_raw()
 		);
 		self::field_text( 'qr_service', __( 'QR image template', 'crypto-banner-ads' ), __( 'Use {ADDRESS} as the placeholder. An empty field uses the default service; type none to hide the QR code.', 'crypto-banner-ads' ) );
 		echo '</table>';

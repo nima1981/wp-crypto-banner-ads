@@ -358,11 +358,39 @@ final class DWADS_Settings {
 		if ( ! self::allow_external_topup() ) {
 			return '';
 		}
+		return self::exchange_url_raw();
+	}
+
+	/**
+	 * The widget URL itself, never wrapped in markup.
+	 *
+	 * Accepts both the 1.9.7 format (a bare widget URL) and the pre-1.9.7
+	 * format (the provider's full iframe embed), so an existing install that
+	 * already stored the old embed keeps working after the upgrade: the URL is
+	 * extracted from the iframe tag. The plugin always renders its own iframe
+	 * from the URL and enqueues the connector script, so no arbitrary markup
+	 * ever reaches the page.
+	 *
+	 * @return string
+	 */
+	public static function exchange_url_raw() {
 		$value = trim( (string) self::get( 'exchange_widget' ) );
 		if ( '' === $value || 0 === strcasecmp( $value, 'none' ) ) {
 			return '';
 		}
-		return $value;
+
+		// Pre-1.9.7 installs stored the whole embed (an <iframe> plus an
+		// optional <script>). Extract the src URL when a tag is present.
+		if ( false !== stripos( $value, '<iframe' ) || false !== stripos( $value, '<script' ) ) {
+			if ( preg_match( '/<iframe[^>]+src=["\x27]([^"\x27]+)["\x27]/i', $value, $m ) ) {
+				$value = $m[1];
+			} else {
+				return '';
+			}
+		}
+
+		$value = preg_replace( '/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/', '', $value );
+		return esc_url_raw( $value );
 	}
 
 	/**
