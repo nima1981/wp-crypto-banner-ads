@@ -37,7 +37,7 @@ final class DWADS_Public_Pages {
 	/** @var bool Whether the upload form printed during this request. */
 	private static $upload_rendered = false;
 
-	/** Connector script URLs enqueued for the swap widget on standalone pages. */
+	/** Script handles enqueued for the swap widget on standalone pages. */
 	private static $widget_connector = array();
 
 	/**
@@ -652,17 +652,17 @@ final class DWADS_Public_Pages {
 
 		// The widget can render on the standalone management page, which never
 		// fires wp_footer/wp_head, so the enqueued connector scripts are captured
-		// and printed by page_shell(). wp_enqueue_script() is still used first so
-		// normal (theme) pages load them through the standard asset pipeline.
+		// and printed by page_shell() through the standard print API.
 		foreach ( DWADS_Settings::widget_connector_scripts() as $connector ) {
+			$handle = 'dwads-widget-connector-' . md5( $connector );
 			wp_enqueue_script(
-				'dwads-widget-connector-' . md5( $connector ),
+				$handle,
 				$connector,
 				array(),
 				null,
 				true
 			);
-			self::$widget_connector[] = $connector;
+			self::$widget_connector[] = $handle;
 		}
 
 		return '<div class="dwads-widget">'
@@ -923,11 +923,12 @@ final class DWADS_Public_Pages {
 	}
 
 	/**
-	 * Print connector scripts collected for the swap widget on a standalone page.
+	 * Print connector scripts enqueued for the swap widget on a standalone page.
 	 *
 	 * Standalone pages never fire wp_footer, so scripts enqueued by
-	 * exchange_widget_html() would otherwise be dropped; this injects them as
-	 * fixed, whitelisted URLs (never user input).
+	 * exchange_widget_html() would otherwise be dropped; this prints them
+	 * through wp_print_scripts() from their registered handles, never as raw
+	 * markup. Returns an empty string when nothing was enqueued.
 	 *
 	 * @return string
 	 */
@@ -935,13 +936,8 @@ final class DWADS_Public_Pages {
 		if ( empty( self::$widget_connector ) ) {
 			return '';
 		}
-		$out = '';
-		foreach ( array_unique( self::$widget_connector ) as $url ) {
-			$safe = esc_url( $url );
-			if ( '' !== $safe ) {
-				$out .= '<script defer src="' . $safe . '"></script>';
-			}
-		}
-		return $out;
+		ob_start();
+		wp_print_scripts( array_unique( self::$widget_connector ) );
+		return ob_get_clean();
 	}
 }
