@@ -1,10 +1,10 @@
-=== Crypto Banner Ads ===
+=== Reza Bitcoin Banner Ad Manager ===
 Contributors: rezaconsulting
 Tags: banner ads, advertising, bitcoin, pay per click, monetization
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.9.9
+Stable tag: 1.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Cookie-free, account-free banner ads paid in Bitcoin: watch-only address per ban
 
 Turn your site into its own ad network — no ad broker, no accounts, no cookies, no KYC, no credit-card processor.
 
-Crypto Banner Ads is a self-contained banner advertising system. Visitors who want to advertise upload a banner image, send a small Bitcoin payment to that banner's own address, and the banner starts rotating through the slots you have placed on your pages. Every click deducts a configurable dollar amount (default **$0.02**) from the banner's balance. When the balance runs out, the slot quietly shows nothing — no broken images, no begging.
+Reza Bitcoin Banner Ad Manager is a self-contained banner advertising system. Visitors who want to advertise upload a banner image, send a small Bitcoin payment to that banner's own address, and the banner starts rotating through the slots you have placed on your pages. Every click deducts a configurable dollar amount (default **$0.02**) from the banner's balance. When the balance runs out, the slot quietly shows nothing — no broken images, no begging.
 
 **For the site owner**
 
@@ -47,7 +47,7 @@ The plugin is paranoid by default because that is how the site owner stays safe:
 
 **Developer friendly**
 
-* Source on GitHub: `https://github.com/nima1981/wp-crypto-banner-ads`
+* Source on GitHub: `https://github.com/nima1981/wp-reza-bitcoin-banner-ad-manager`
 * GPL v2 or later, plain readable PHP, WordPress coding conventions, text domain `dwads`.
 
 = Requirements =
@@ -61,12 +61,12 @@ The plugin warns you on the Plugins screen if a requirement is missing.
 
 == Installation ==
 
-1. Upload the `crypto-banner-ads` folder to `/wp-content/plugins/`, or install from **Plugins → Add New**.
+1. Upload the `reza-bitcoin-banner-ad-manager` folder to `/wp-content/plugins/`, or install from **Plugins → Add New**.
 2. Activate the plugin.
-3. Go to **Settings → Crypto Banner Ads** and paste your account key — an extended **public** key (`zpub` or `ypub`) from your Bitcoin wallet. This is a watch-only key; the plugin never stores or needs a private key.
+3. Go to **Settings → Reza Bitcoin Banner Ad Manager** and paste your account key — an extended **public** key (`zpub` or `ypub`) from your Bitcoin wallet. This is a watch-only key; the plugin never stores or needs a private key.
 4. Check *Verify before you rely on it* in Settings to confirm the plugin derives the same address your wallet expects for the next unused receiving address.
 5. Create a page with the `[dwads_upload]` shortcode — that is where advertisers upload and fund banners.
-6. Place ads: use the **Crypto Banner Ads** widget, the `[dwads slot="300x250"]` shortcode, or the snippet shown in Settings → Placement. Unfunded slots render nothing.
+6. Place ads: use the **Reza Bitcoin Banner Ad Manager** widget, the `[dwads slot="300x250"]` shortcode, or the snippet shown in Settings → Placement. Unfunded slots render nothing.
 7. Wait for a payment to appear (checks run every 5 minutes) and approve the banner if approval is required.
 
 For the full setup walkthrough, wallet recommendations, and the "one wallet, one job" hygiene notes, see the README in the plugin folder.
@@ -103,7 +103,7 @@ The swap widget and QR image share a visitor's IP address and the banner's payme
 
 = Can I turn the credit line off? =
 
-Yes. The "Powered by Crypto Banner Ads" credit on the plugin's own pages is off by default and fully optional (Settings → General → *Show a small credit line on the plugin's own pages*).
+Yes. The "Powered by Reza Bitcoin Banner Ad Manager" credit on the plugin's own pages is off by default and fully optional (Settings → General → *Show a small credit line on the plugin's own pages*).
 
 = Does this mine cryptocurrency? =
 
@@ -116,6 +116,11 @@ No. It is an advertising system. It never uses visitors' CPU, has no mining code
 3. Mobile view — the same slots reflow to phone-sized banners automatically.
 
 == Changelog ==
+
+= 1.10.0 =
+* Renamed from “Crypto Banner Ads” to “Reza Bitcoin Banner Ad Manager” so the plugin name is distinctive and not a generic description.
+* Admin menu label shortened to “Reza Ads”; page headings and credit line use the full new name.
+* Version, plugin header, readme and changelog updated to the new name and version 1.10.0.
 
 = 1.9.9 =
 * The swap widget field now shows the provider URL on upgraded installs, and saving once migrates a pre-1.9.7 stored iframe embed to a plain URL in the database.

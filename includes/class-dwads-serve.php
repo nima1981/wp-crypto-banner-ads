@@ -1,6 +1,6 @@
 <?php
 /**
- * Crypto Banner Ads
+ * Reza Bitcoin Banner Ad Manager
  *
  * Cookie-free, account-free paid banner ads. One watch-only payment address
  * per banner, pay-per-click balances, and a rotating placement snippet.

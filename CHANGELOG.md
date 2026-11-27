@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.10.0
+- **Renamed “Crypto Banner Ads” → “Reza Bitcoin Banner Ad Manager”** so the plugin name is distinctive rather than a generic description (WordPress.org review requirement). Plugin header, readme title, admin page headings, credit line and LICENSE updated. Admin menu label shortened to “Reza Ads”. Internal identifiers (class prefixes, DB/option prefixes, `@package` tags) intentionally unchanged — no data migration.
+
 ## 1.9.9
 - **Swap widget field shows a URL on upgraded installs.** The settings field is
   rendered through a dedicated value-aware helper that displays the normalized
@@ -65,7 +68,7 @@
   satisfies both the viewability gate and the gesture gate.
 
 ## 1.9.3
-- **Text domain changed to `crypto-banner-ads`** to match the WordPress.org slug
+- **Text domain changed to `reza-bitcoin-banner-ad-manager`** to match the WordPress.org slug
   (was `dwads`). `load_plugin_textdomain()` is now called on init. No
   translations exist yet, so nothing breaks.
 - **SQL queries use `$wpdb->prefix` directly** instead of a `table()` helper
@@ -76,7 +79,7 @@
 - Fixed a `prepare()` argument-count edge case in the banners admin list.
 
 ## 1.9.2
-- The "Powered by Crypto Banner Ads from Reza Consulting" credit line is now opt-in
+- The "Powered by Reza Bitcoin Banner Ad Manager from Reza Consulting" credit line is now opt-in
   (off by default) on new installs, matching the WordPress.org guideline that
   credits must default to not showing. Existing sites keep their saved choice.
 
@@ -365,7 +368,7 @@
   “balances are never refunded / keep this link private” sentence is gone.
 
 ## 1.2.7
-- Optional credit line on every public page: “Powered by Crypto Banner Ads
+- Optional credit line on every public page: “Powered by Reza Bitcoin Banner Ad Manager
   from Reza Consulting”, with the plugin name linked to the repository and the
   company name linked to reza.consulting. Settings → Display → *Show a small
   credit line in the footer*, on by default.

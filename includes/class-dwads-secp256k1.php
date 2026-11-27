@@ -1,6 +1,6 @@
 <?php
 /**
- * Crypto Banner Ads
+ * Reza Bitcoin Banner Ad Manager
  *
  * Cookie-free, account-free paid banner ads. One watch-only payment address
  * per banner, pay-per-click balances, and a rotating placement snippet.
@@ -66,7 +66,7 @@ final class DWADS_Secp256k1 {
 			return;
 		}
 		if ( ! DWADS_BigInt::available() ) {
-			throw new RuntimeException( 'Crypto Banner Ads requires the PHP GMP or BCMath extension.' );
+			throw new RuntimeException( 'Reza Bitcoin Banner Ad Manager requires the PHP GMP or BCMath extension.' );
 		}
 		self::$p     = DWADS_BigInt::fromHex( self::P_HEX );
 		self::$n     = DWADS_BigInt::fromHex( self::N_HEX );
@@ -384,11 +384,11 @@ final class DWADS_Secp256k1 {
 		self::init();
 		$tweak = DWADS_BigInt::normalize( $tweak_dec );
 		if ( DWADS_BigInt::cmp( $tweak, self::$n ) >= 0 ) {
-			return new WP_Error( 'dwads_tweak', __( 'Derived key material was out of range. Try the next address index.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_tweak', __( 'Derived key material was out of range. Try the next address index.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 		$point = self::decompress( $pub_hex );
 		if ( null === $point ) {
-			return new WP_Error( 'dwads_pubkey', __( 'The extended public key is not valid.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_pubkey', __( 'The extended public key is not valid.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 		$tweak_point = self::mulG( $tweak );
 		if ( null === $tweak_point ) {
@@ -396,7 +396,7 @@ final class DWADS_Secp256k1 {
 		}
 		$sum = self::addPoints( $tweak_point, $point );
 		if ( null === $sum ) {
-			return new WP_Error( 'dwads_point', __( 'Derivation produced the point at infinity. Try the next address index.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_point', __( 'Derivation produced the point at infinity. Try the next address index.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 		return $sum;
 	}

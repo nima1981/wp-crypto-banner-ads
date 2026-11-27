@@ -1,5 +1,5 @@
 /**
- * Crypto Banner Ads - settings screen helpers.
+ * Reza Bitcoin Banner Ad Manager - settings screen helpers.
  *
  * Keeps the copy-paste snippet in sync with the chosen slot size so nobody has
  * to hand-edit dimensions.

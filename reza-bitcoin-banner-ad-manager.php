@@ -1,21 +1,21 @@
 <?php
 /**
- * Plugin Name:       Crypto Banner Ads
- * Plugin URI:        https://reza.consulting/crypto-banner-ads/
+ * Plugin Name:       Reza Bitcoin Banner Ad Manager
+ * Plugin URI:        https://reza.consulting/reza-bitcoin-banner-ad-manager/
  * Description:       Cookie-free, account-free banner ads paid in Bitcoin: watch-only address per banner, pay-per-click balances, empty slots when unfunded.
- * Version:           1.9.9
+ * Version:           1.10.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Reza Consulting Inc.
  * Author URI:        https://reza.consulting
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       crypto-banner-ads
+ * Text Domain:       reza-bitcoin-banner-ad-manager
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DWADS_VERSION', '1.9.9' );
+define( 'DWADS_VERSION', '1.10.0' );
 define( 'DWADS_FILE', __FILE__ );
 define( 'DWADS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DWADS_URL', plugin_dir_url( __FILE__ ) );

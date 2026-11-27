@@ -1,6 +1,6 @@
 <?php
 /**
- * Crypto Banner Ads
+ * Reza Bitcoin Banner Ad Manager
  *
  * Cookie-free, account-free paid banner ads. One watch-only payment address
  * per banner, pay-per-click balances, and a rotating placement snippet.
@@ -498,7 +498,7 @@ final class DWADS_Settings {
 		}
 
 		if ( '' === $text || 0 === strcasecmp( $text, 'none' ) ) {
-			$text = __( 'Advertise here', 'crypto-banner-ads' );
+			$text = __( 'Advertise here', 'reza-bitcoin-banner-ad-manager' );
 		}
 		$text = mb_substr( sanitize_text_field( $text ), 0, 60 );
 

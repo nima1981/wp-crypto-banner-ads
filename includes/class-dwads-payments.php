@@ -1,6 +1,6 @@
 <?php
 /**
- * Crypto Banner Ads
+ * Reza Bitcoin Banner Ad Manager
  *
  * Cookie-free, account-free paid banner ads. One watch-only payment address
  * per banner, pay-per-click balances, and a rotating placement snippet.
@@ -59,7 +59,7 @@ final class DWADS_Payments {
 	public static function schedules( $schedules ) {
 		$schedules['dwads_five_minutes'] = array(
 			'interval' => 300,
-			'display'  => __( 'Every 5 minutes (Crypto Banner Ads)', 'crypto-banner-ads' ),
+			'display'  => __( 'Every 5 minutes (Reza Bitcoin Banner Ad Manager)', 'reza-bitcoin-banner-ad-manager' ),
 		);
 		return $schedules;
 	}
@@ -188,7 +188,7 @@ final class DWADS_Payments {
 	public static function address_summary( $address ) {
 		$address = trim( (string) $address );
 		if ( '' === $address ) {
-			return new WP_Error( 'dwads_no_address', __( 'No address to check.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_no_address', __( 'No address to check.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 		$data = self::api( '/address/' . rawurlencode( $address ) );
 		if ( is_wp_error( $data ) ) {

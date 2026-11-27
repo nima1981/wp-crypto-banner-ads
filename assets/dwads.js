@@ -1,5 +1,5 @@
 /**
- * Crypto Banner Ads loader.
+ * Reza Bitcoin Banner Ad Manager loader.
  *
  * Finds every empty slot, asks the server for one banner, and inserts it.
  * If the server answers "no banner", the slot is left untouched and therefore
@@ -42,7 +42,7 @@
 		if (window.console && window.console.warn) {
 			window.console.warn(
 				'[dwads] Slot "' + slotName + '" is not one of the configured sizes, so no banner will ever render there. ' +
-				'Check the "Allowed sizes" list in Crypto Ads settings, or add that size.'
+				'Check the "Allowed sizes" list in Reza Ads settings, or add that size.'
 			);
 		}
 	}

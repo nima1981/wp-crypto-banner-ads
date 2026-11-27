@@ -1,6 +1,6 @@
 <?php
 /**
- * Crypto Banner Ads
+ * Reza Bitcoin Banner Ad Manager
  *
  * Cookie-free, account-free paid banner ads. One watch-only payment address
  * per banner, pay-per-click balances, and a rotating placement snippet.
@@ -70,9 +70,9 @@ final class DWADS_Public_Pages {
 
 		$line = sprintf(
 			/* translators: 1: plugin name, linked to its repository. 2: company name, linked to its site. */
-			esc_html__( 'Powered by %1$s from %2$s', 'crypto-banner-ads' ),
-			'<a href="' . esc_url( 'https://github.com/nima1981/wp-crypto-banner-ads' ) . '" rel="noopener">' . esc_html__( 'Crypto Banner Ads', 'crypto-banner-ads' ) . '</a>',
-			'<a href="' . esc_url( 'https://reza.consulting' ) . '" rel="noopener">' . esc_html__( 'Reza Consulting', 'crypto-banner-ads' ) . '</a>'
+			esc_html__( 'Powered by %1$s from %2$s', 'reza-bitcoin-banner-ad-manager' ),
+			'<a href="' . esc_url( 'https://github.com/nima1981/wp-reza-bitcoin-banner-ad-manager' ) . '" rel="noopener">' . esc_html__( 'Reza Bitcoin Banner Ad Manager', 'reza-bitcoin-banner-ad-manager' ) . '</a>',
+			'<a href="' . esc_url( 'https://reza.consulting' ) . '" rel="noopener">' . esc_html__( 'Reza Consulting', 'reza-bitcoin-banner-ad-manager' ) . '</a>'
 		);
 
 		return '<style>.dwads-credit{clear:both;margin:1.5em 0 1em;padding:0 .75em;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:11px;line-height:1.5;text-align:center;color:inherit;opacity:.55}.dwads-credit a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(128,128,128,.45)}.dwads-credit a:hover,.dwads-credit a:focus{border-bottom-color:currentColor}.dwads-credit a:focus-visible{outline:1px solid currentColor;outline-offset:2px}</style>'
@@ -274,7 +274,7 @@ final class DWADS_Public_Pages {
 		}
 
 		if ( ! $processed ) {
-			$errors[] = __( 'Choose at least one banner image.', 'crypto-banner-ads' );
+			$errors[] = __( 'Choose at least one banner image.', 'reza-bitcoin-banner-ad-manager' );
 		}
 
 		// PHP drops files beyond max_file_uploads without saying so. When the
@@ -285,7 +285,7 @@ final class DWADS_Public_Pages {
 		if ( $php_cap > 0 && $received >= $php_cap && $max_rows > $php_cap ) {
 			$errors[] = sprintf(
 				/* translators: %d: PHP max_file_uploads value */
-				__( 'Your server accepts at most %d files per request (PHP max_file_uploads); anything beyond that did not arrive. Upload the rest in another run.', 'crypto-banner-ads' ),
+				__( 'Your server accepts at most %d files per request (PHP max_file_uploads); anything beyond that did not arrive. Upload the rest in another run.', 'reza-bitcoin-banner-ad-manager' ),
 				$php_cap
 			);
 		}
@@ -399,14 +399,14 @@ final class DWADS_Public_Pages {
 			$result = get_transient( 'dwads_result_' . $result_key );
 			if ( is_array( $result ) ) {
 				if ( ! empty( $result['created'] ) ) {
-					$list = '<p>' . esc_html__( 'Save these management links. They are the only way to top up or edit a banner, and they are not shown again.', 'crypto-banner-ads' ) . '</p><ul class="dwads-links">';
+					$list = '<p>' . esc_html__( 'Save these management links. They are the only way to top up or edit a banner, and they are not shown again.', 'reza-bitcoin-banner-ad-manager' ) . '</p><ul class="dwads-links">';
 					foreach ( $result['created'] as $item ) {
 						$list .= '<li><strong>#' . (int) $item['id'] . '</strong> <a href="' . esc_url( $item['manage_url'] ) . '" target="_blank" rel="nofollow noopener noreferrer">' . esc_html( $item['manage_url'] ) . '</a> <span class="dwads-muted">(' . esc_html( $item['status'] ) . ')</span>';
 						if ( ! empty( $item['fit_from'] ) ) {
 							$list .= '<br><span class="dwads-muted">' . esc_html(
 								sprintf(
 									/* translators: 1: original size, 2: final size */
-									__( 'Your image was %1$s; it has been fitted to %2$s by centre-cropping.', 'crypto-banner-ads' ),
+									__( 'Your image was %1$s; it has been fitted to %2$s by centre-cropping.', 'reza-bitcoin-banner-ad-manager' ),
 									$item['fit_from'],
 									$item['fit_to']
 								)
@@ -438,14 +438,14 @@ final class DWADS_Public_Pages {
 		}
 
 		$html .= '<div class="dwads-sizes">';
-		$html .= '<p class="dwads-sizes-title">' . esc_html__( 'Accepted sizes', 'crypto-banner-ads' ) . '</p><ul>';
+		$html .= '<p class="dwads-sizes-title">' . esc_html__( 'Accepted sizes', 'reza-bitcoin-banner-ad-manager' ) . '</p><ul>';
 		foreach ( $sizes as $size_key => $size_item ) {
 			$html .= '<li><strong>' . esc_html( $size_key ) . '</strong>';
 			if ( ! empty( $size_item['label'] ) ) {
 				$html .= ' <span class="dwads-size-label">' . esc_html( $size_item['label'] ) . '</span>';
 			}
 			if ( ! empty( $size_item['recommended'] ) ) {
-				$html .= ' <span class="dwads-size-rec">' . esc_html__( 'recommended', 'crypto-banner-ads' ) . '</span>';
+				$html .= ' <span class="dwads-size-rec">' . esc_html__( 'recommended', 'reza-bitcoin-banner-ad-manager' ) . '</span>';
 			}
 			if ( ! empty( $size_item['note'] ) ) {
 				$html .= '<span class="dwads-size-note">' . esc_html( $size_item['note'] ) . '</span>';
@@ -456,7 +456,7 @@ final class DWADS_Public_Pages {
 		$html .= '<p class="dwads-hint">' . esc_html(
 			sprintf(
 				/* translators: %d: maximum kilobytes */
-				__( 'Files up to %d KB, PNG, JPEG or WebP. The link must be https:// and the image must match one of the sizes exactly.', 'crypto-banner-ads' ),
+				__( 'Files up to %d KB, PNG, JPEG or WebP. The link must be https:// and the image must match one of the sizes exactly.', 'reza-bitcoin-banner-ad-manager' ),
 				$max_kb
 			)
 		) . '</p>';
@@ -466,18 +466,18 @@ final class DWADS_Public_Pages {
 		// by size. The files are placed into the existing per-row file inputs,
 		// so the POST shape and every server-side check stay untouched.
 		$html .= '<div class="dwads-drop" id="dwads-dropzone" tabindex="0" role="button" hidden>'
-			. '<p class="dwads-drop-title">' . esc_html__( 'Drop banner images here', 'crypto-banner-ads' ) . '</p>'
+			. '<p class="dwads-drop-title">' . esc_html__( 'Drop banner images here', 'reza-bitcoin-banner-ad-manager' ) . '</p>'
 			. '<p class="dwads-drop-hint">' . esc_html( self::drop_limit_text( $max_rows ) ) . '</p>'
 			. '<input type="file" id="dwads-drop-input" accept="image/png,image/jpeg,image/webp" multiple hidden>'
 			. '</div>'
 			. '<div class="dwads-drop-status" id="dwads-drop-status" role="status" aria-live="polite"></div>';
 
 		$html .= '<div id="dwads-rows">' . self::upload_row( 0, $sizes, $max_kb ) . '</div>';
-		$html .= '<p><button type="button" class="dwads-btn dwads-btn-secondary" id="dwads-add-row" data-max="' . (int) $max_rows . '">' . esc_html__( 'Add another banner', 'crypto-banner-ads' ) . '</button></p>';
-		$html .= '<h3>' . esc_html__( 'Optional', 'crypto-banner-ads' ) . '</h3>';
-		$html .= '<p><label>' . esc_html__( 'Advertiser or business name', 'crypto-banner-ads' ) . '<input type="text" name="advertiser_label" maxlength="120" value=""></label></p>';
-		$html .= '<p><label>' . esc_html__( 'Email for recovery (not shown publicly)', 'crypto-banner-ads' ) . '<input type="email" name="email" maxlength="190" value=""></label></p>';
-		$html .= '<p><button type="submit" class="dwads-btn">' . esc_html__( 'Upload and get my top-up link', 'crypto-banner-ads' ) . '</button></p>';
+		$html .= '<p><button type="button" class="dwads-btn dwads-btn-secondary" id="dwads-add-row" data-max="' . (int) $max_rows . '">' . esc_html__( 'Add another banner', 'reza-bitcoin-banner-ad-manager' ) . '</button></p>';
+		$html .= '<h3>' . esc_html__( 'Optional', 'reza-bitcoin-banner-ad-manager' ) . '</h3>';
+		$html .= '<p><label>' . esc_html__( 'Advertiser or business name', 'reza-bitcoin-banner-ad-manager' ) . '<input type="text" name="advertiser_label" maxlength="120" value=""></label></p>';
+		$html .= '<p><label>' . esc_html__( 'Email for recovery (not shown publicly)', 'reza-bitcoin-banner-ad-manager' ) . '<input type="email" name="email" maxlength="190" value=""></label></p>';
+		$html .= '<p><button type="submit" class="dwads-btn">' . esc_html__( 'Upload and get my top-up link', 'reza-bitcoin-banner-ad-manager' ) . '</button></p>';
 		$html .= '</form>';
 		$html .= '<template id="dwads-row-template">' . $row_template . '</template>';
 
@@ -524,13 +524,13 @@ final class DWADS_Public_Pages {
 		if ( $php_cap > 0 && $php_cap < $max_rows ) {
 			return sprintf(
 				/* translators: 1: PHP max_file_uploads value */
-				__( 'Or click to choose files. Drop as many as you like — they are grouped by size. Your server accepts %1$d files per request, so that is the practical limit for one upload.', 'crypto-banner-ads' ),
+				__( 'Or click to choose files. Drop as many as you like — they are grouped by size. Your server accepts %1$d files per request, so that is the practical limit for one upload.', 'reza-bitcoin-banner-ad-manager' ),
 				$php_cap
 			);
 		}
 		return sprintf(
 			/* translators: %d: maximum banners per upload */
-			__( 'Or click to choose files. Drop as many as you like — they are grouped by size. Up to %d per upload.', 'crypto-banner-ads' ),
+			__( 'Or click to choose files. Drop as many as you like — they are grouped by size. Up to %d per upload.', 'reza-bitcoin-banner-ad-manager' ),
 			$max_rows
 		);
 	}
@@ -545,11 +545,11 @@ final class DWADS_Public_Pages {
 	 */
 	private static function upload_row( $index, $sizes, $max_kb ) {
 		$html  = '<div class="dwads-row">';
-		$html .= '<p><label>' . esc_html__( 'Banner image', 'crypto-banner-ads' ) . '<input type="file" name="rows[' . esc_attr( $index ) . '][file]" accept="image/png,image/jpeg,image/webp"></label></p>';
-		$html .= '<p><label>' . esc_html__( 'Destination link (https://…)', 'crypto-banner-ads' ) . '<input type="url" name="rows[' . esc_attr( $index ) . '][link]" placeholder="https://example.com/" required></label></p>';
-		$html .= '<p><label>' . esc_html__( 'Alt text (optional)', 'crypto-banner-ads' ) . '<input type="text" name="rows[' . esc_attr( $index ) . '][alt]" maxlength="255" value=""></label></p>';
-		$html .= '<p><label>' . esc_html__( 'Keywords (optional)', 'crypto-banner-ads' ) . '<input type="text" name="rows[' . esc_attr( $index ) . '][keywords]" maxlength="255" placeholder="' . esc_attr__( 'e.g. privacy, surveillance, crypto', 'crypto-banner-ads' ) . '"></label>';
-		$html .= '<span class="dwads-hint">' . esc_html__( 'Comma separated. Used later to favour banners that match the page.', 'crypto-banner-ads' ) . '</span></p>';
+		$html .= '<p><label>' . esc_html__( 'Banner image', 'reza-bitcoin-banner-ad-manager' ) . '<input type="file" name="rows[' . esc_attr( $index ) . '][file]" accept="image/png,image/jpeg,image/webp"></label></p>';
+		$html .= '<p><label>' . esc_html__( 'Destination link (https://…)', 'reza-bitcoin-banner-ad-manager' ) . '<input type="url" name="rows[' . esc_attr( $index ) . '][link]" placeholder="https://example.com/" required></label></p>';
+		$html .= '<p><label>' . esc_html__( 'Alt text (optional)', 'reza-bitcoin-banner-ad-manager' ) . '<input type="text" name="rows[' . esc_attr( $index ) . '][alt]" maxlength="255" value=""></label></p>';
+		$html .= '<p><label>' . esc_html__( 'Keywords (optional)', 'reza-bitcoin-banner-ad-manager' ) . '<input type="text" name="rows[' . esc_attr( $index ) . '][keywords]" maxlength="255" placeholder="' . esc_attr__( 'e.g. privacy, surveillance, crypto', 'reza-bitcoin-banner-ad-manager' ) . '"></label>';
+		$html .= '<span class="dwads-hint">' . esc_html__( 'Comma separated. Used later to favour banners that match the page.', 'reza-bitcoin-banner-ad-manager' ) . '</span></p>';
 		$html .= '</div>';
 		return $html;
 	}
@@ -576,39 +576,39 @@ final class DWADS_Public_Pages {
 	private static function message_text( $code ) {
 		switch ( $code ) {
 			case 'saved':
-				return __( 'Saved.', 'crypto-banner-ads' );
+				return __( 'Saved.', 'reza-bitcoin-banner-ad-manager' );
 			case 'paused':
-				return __( 'Your banner is paused and will not be shown until you resume it.', 'crypto-banner-ads' );
+				return __( 'Your banner is paused and will not be shown until you resume it.', 'reza-bitcoin-banner-ad-manager' );
 			case 'resumed':
-				return __( 'Your banner is live again.', 'crypto-banner-ads' );
+				return __( 'Your banner is live again.', 'reza-bitcoin-banner-ad-manager' );
 			case 'not_paused':
-				return __( 'This banner is not paused, so there is nothing to resume.', 'crypto-banner-ads' );
+				return __( 'This banner is not paused, so there is nothing to resume.', 'reza-bitcoin-banner-ad-manager' );
 			case 'invalid_link':
-				return __( 'That destination link is not valid. Use a full https:// address.', 'crypto-banner-ads' );
+				return __( 'That destination link is not valid. Use a full https:// address.', 'reza-bitcoin-banner-ad-manager' );
 			case 'image_updated':
-				return __( 'The image was replaced.', 'crypto-banner-ads' );
+				return __( 'The image was replaced.', 'reza-bitcoin-banner-ad-manager' );
 			case 'bad_image':
-				return __( 'The replacement image was rejected. It must be an image of exactly the same size.', 'crypto-banner-ads' );
+				return __( 'The replacement image was rejected. It must be an image of exactly the same size.', 'reza-bitcoin-banner-ad-manager' );
 			case 'no_image':
-				return __( 'Choose an image file first.', 'crypto-banner-ads' );
+				return __( 'Choose an image file first.', 'reza-bitcoin-banner-ad-manager' );
 			case 'rate_limited':
-				return __( 'Too many uploads from this connection. Try again in an hour.', 'crypto-banner-ads' );
+				return __( 'Too many uploads from this connection. Try again in an hour.', 'reza-bitcoin-banner-ad-manager' );
 			case 'spam':
-				return __( 'The upload was rejected.', 'crypto-banner-ads' );
+				return __( 'The upload was rejected.', 'reza-bitcoin-banner-ad-manager' );
 			case 'misconfigured':
-				return __( 'Uploads are temporarily unavailable. Please try later.', 'crypto-banner-ads' );
+				return __( 'Uploads are temporarily unavailable. Please try later.', 'reza-bitcoin-banner-ad-manager' );
 			case 'unknown':
-				return __( 'Nothing was changed.', 'crypto-banner-ads' );
+				return __( 'Nothing was changed.', 'reza-bitcoin-banner-ad-manager' );
 			case 'checked':
-				return __( 'Payment check complete. If a payment just arrived it is now included; otherwise give the network a minute and check again.', 'crypto-banner-ads' );
+				return __( 'Payment check complete. If a payment just arrived it is now included; otherwise give the network a minute and check again.', 'reza-bitcoin-banner-ad-manager' );
 			case 'just_checked':
-				return __( 'These amounts were checked less than a minute ago. Please try again shortly.', 'crypto-banner-ads' );
+				return __( 'These amounts were checked less than a minute ago. Please try again shortly.', 'reza-bitcoin-banner-ad-manager' );
 			case 'busy':
-				return __( 'Payment checks are paused for a few minutes after the API asked us to slow down. Your payment is not lost — it will be credited on the next automatic check.', 'crypto-banner-ads' );
+				return __( 'Payment checks are paused for a few minutes after the API asked us to slow down. Your payment is not lost — it will be credited on the next automatic check.', 'reza-bitcoin-banner-ad-manager' );
 			case 'check_failed':
-				return __( 'The payment API could not be reached just now. Nothing was lost; the next automatic check will pick the payment up.', 'crypto-banner-ads' );
+				return __( 'The payment API could not be reached just now. Nothing was lost; the next automatic check will pick the payment up.', 'reza-bitcoin-banner-ad-manager' );
 		}
-		return __( 'Request completed.', 'crypto-banner-ads' );
+		return __( 'Request completed.', 'reza-bitcoin-banner-ad-manager' );
 	}
 
 	/**
@@ -666,7 +666,7 @@ final class DWADS_Public_Pages {
 		}
 
 		return '<div class="dwads-widget">'
-			. '<iframe id="iframe-widget" src="' . esc_url( $url ) . '" style="height:356px;width:100%;border:none" title="' . esc_attr__( 'Swap widget', 'crypto-banner-ads' ) . '" loading="lazy"></iframe>'
+			. '<iframe id="iframe-widget" src="' . esc_url( $url ) . '" style="height:356px;width:100%;border:none" title="' . esc_attr__( 'Swap widget', 'reza-bitcoin-banner-ad-manager' ) . '" loading="lazy"></iframe>'
 			. '</div>';
 	}
 
@@ -687,8 +687,8 @@ final class DWADS_Public_Pages {
 		if ( ! $banner || (int) $banner['id'] !== (int) $id ) {
 			status_header( 404 );
 			$not_found_html = self::page_shell(
-				__( 'Link not found', 'crypto-banner-ads' ),
-				'<p>' . esc_html__( 'This management link is not valid. If you lost your link, contact the site owner with your banner ID and payment transaction.', 'crypto-banner-ads' ) . '</p>'
+				__( 'Link not found', 'reza-bitcoin-banner-ad-manager' ),
+				'<p>' . esc_html__( 'This management link is not valid. If you lost your link, contact the site owner with your banner ID and payment transaction.', 'reza-bitcoin-banner-ad-manager' ) . '</p>'
 			);
 			echo $not_found_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML built from escaped parts
 			return;
@@ -709,31 +709,31 @@ final class DWADS_Public_Pages {
 		}
 
 		if ( 'pending' === $banner['status'] ) {
-			$body .= self::notice( __( 'This banner is waiting for the site owner to approve it. Payments you send now are still counted.', 'crypto-banner-ads' ), 'success' );
+			$body .= self::notice( __( 'This banner is waiting for the site owner to approve it. Payments you send now are still counted.', 'reza-bitcoin-banner-ad-manager' ), 'success' );
 		}
 		if ( 'rejected' === $banner['status'] ) {
-			$body .= self::notice( __( 'This banner was rejected and is not being shown.', 'crypto-banner-ads' ), 'error' );
+			$body .= self::notice( __( 'This banner was rejected and is not being shown.', 'reza-bitcoin-banner-ad-manager' ), 'error' );
 		}
 		if ( 'paused' === $banner['status'] ) {
-			$body .= self::notice( __( 'This banner is paused.', 'crypto-banner-ads' ), 'error' );
+			$body .= self::notice( __( 'This banner is paused.', 'reza-bitcoin-banner-ad-manager' ), 'error' );
 		}
 		if ( 'active' === $banner['status'] && $balance <= 0 ) {
-			$body .= self::notice( __( 'The balance is empty, so the banner is not being shown. Top up to bring it back.', 'crypto-banner-ads' ), 'error' );
+			$body .= self::notice( __( 'The balance is empty, so the banner is not being shown. Top up to bring it back.', 'reza-bitcoin-banner-ad-manager' ), 'error' );
 		}
 
 		$body .= '<div class="dwads-summary">';
-		$body .= '<div><span class="dwads-label">' . esc_html__( 'Balance', 'crypto-banner-ads' ) . '</span><strong>' . esc_html( DWADS_Price::format_btc( $balance ) ) . '</strong><span class="dwads-muted">' . esc_html( sprintf( '≈ $%s', number_format( DWADS_Price::sats_to_usd( $balance ), 2 ) ) ) . '</span></div>';
-		$body .= '<div><span class="dwads-label">' . esc_html__( 'Clicks left', 'crypto-banner-ads' ) . '</span><strong>' . esc_html( number_format_i18n( $remaining ) ) . '</strong><span class="dwads-muted">' . esc_html( sprintf( /* translators: %s: formatted price per click */ __( '$%s per click', 'crypto-banner-ads' ), number_format( $price, 2 ) ) ) . '</span></div>';
-		$body .= '<div><span class="dwads-label">' . esc_html__( 'Clicks charged', 'crypto-banner-ads' ) . '</span><strong>' . esc_html( number_format_i18n( (int) $banner['clicks_charged'] ) ) . '</strong><span class="dwads-muted">' . esc_html__( 'billable', 'crypto-banner-ads' ) . '</span></div>';
+		$body .= '<div><span class="dwads-label">' . esc_html__( 'Balance', 'reza-bitcoin-banner-ad-manager' ) . '</span><strong>' . esc_html( DWADS_Price::format_btc( $balance ) ) . '</strong><span class="dwads-muted">' . esc_html( sprintf( '≈ $%s', number_format( DWADS_Price::sats_to_usd( $balance ), 2 ) ) ) . '</span></div>';
+		$body .= '<div><span class="dwads-label">' . esc_html__( 'Clicks left', 'reza-bitcoin-banner-ad-manager' ) . '</span><strong>' . esc_html( number_format_i18n( $remaining ) ) . '</strong><span class="dwads-muted">' . esc_html( sprintf( /* translators: %s: formatted price per click */ __( '$%s per click', 'reza-bitcoin-banner-ad-manager' ), number_format( $price, 2 ) ) ) . '</span></div>';
+		$body .= '<div><span class="dwads-label">' . esc_html__( 'Clicks charged', 'reza-bitcoin-banner-ad-manager' ) . '</span><strong>' . esc_html( number_format_i18n( (int) $banner['clicks_charged'] ) ) . '</strong><span class="dwads-muted">' . esc_html__( 'billable', 'reza-bitcoin-banner-ad-manager' ) . '</span></div>';
 
 		$impressions = (int) $banner['impressions'];
 		$charged     = (int) $banner['clicks_charged'];
-		$body .= '<div><span class="dwads-label">' . esc_html__( 'Impressions', 'crypto-banner-ads' ) . '</span><strong>' . esc_html( number_format_i18n( $impressions ) ) . '</strong><span class="dwads-muted">' . esc_html__( 'times shown', 'crypto-banner-ads' ) . '</span></div>';
+		$body .= '<div><span class="dwads-label">' . esc_html__( 'Impressions', 'reza-bitcoin-banner-ad-manager' ) . '</span><strong>' . esc_html( number_format_i18n( $impressions ) ) . '</strong><span class="dwads-muted">' . esc_html__( 'times shown', 'reza-bitcoin-banner-ad-manager' ) . '</span></div>';
 
 		// Only meaningful once something has been shown; a bare 0.00% reads like
 		// a failure rather than an absence of data.
 		$rate = $impressions > 0 ? ( $charged / $impressions ) * 100 : null;
-		$body .= '<div><span class="dwads-label">' . esc_html__( 'Click rate', 'crypto-banner-ads' ) . '</span><strong>' . esc_html( null === $rate ? '—' : number_format_i18n( $rate, 2 ) . '%' ) . '</strong><span class="dwads-muted">' . esc_html__( 'clicks ÷ impressions', 'crypto-banner-ads' ) . '</span></div>';
+		$body .= '<div><span class="dwads-label">' . esc_html__( 'Click rate', 'reza-bitcoin-banner-ad-manager' ) . '</span><strong>' . esc_html( null === $rate ? '—' : number_format_i18n( $rate, 2 ) . '%' ) . '</strong><span class="dwads-muted">' . esc_html__( 'clicks ÷ impressions', 'reza-bitcoin-banner-ad-manager' ) . '</span></div>';
 		$body .= '</div>';
 
 		$dedupe_hours = (int) DWADS_Settings::get( 'impression_dedupe_hours', 24 );
@@ -741,7 +741,7 @@ final class DWADS_Public_Pages {
 			$body .= '<p class="dwads-muted">' . esc_html(
 				sprintf(
 					/* translators: %d: number of hours */
-					__( 'An impression counts once per visitor every %d hours, only once the banner has actually been on screen, and never for a crawler — so the figure tracks people rather than page loads. A click is charged once per visitor in the same period, only after the banner was visible for a moment, which is why it is lower than the raw click count.', 'crypto-banner-ads' ),
+					__( 'An impression counts once per visitor every %d hours, only once the banner has actually been on screen, and never for a crawler — so the figure tracks people rather than page loads. A click is charged once per visitor in the same period, only after the banner was visible for a moment, which is why it is lower than the raw click count.', 'reza-bitcoin-banner-ad-manager' ),
 					$dedupe_hours
 				)
 			) . '</p>';
@@ -749,7 +749,7 @@ final class DWADS_Public_Pages {
 		$body .= '<p class="dwads-muted">' . esc_html(
 			sprintf(
 				/* translators: 1: received BTC, 2: spent BTC */
-				__( 'Received %1$s · spent %2$s on clicks. Balances are never refunded.', 'crypto-banner-ads' ),
+				__( 'Received %1$s · spent %2$s on clicks. Balances are never refunded.', 'reza-bitcoin-banner-ad-manager' ),
 				DWADS_Price::format_btc( (int) $banner['sats_received'] ),
 				DWADS_Price::format_btc( (int) $banner['sats_spent'] )
 			)
@@ -760,43 +760,43 @@ final class DWADS_Public_Pages {
 		$body .= '<input type="hidden" name="do" value="refresh">';
 		$body .= '<input type="hidden" name="banner_id" value="' . (int) $banner['id'] . '">';
 		$body .= '<input type="hidden" name="banner_token" value="' . esc_attr( $token ) . '">';
-		$body .= '<p><button type="submit" class="dwads-btn">' . esc_html__( 'Check for payment now', 'crypto-banner-ads' ) . '</button></p>';
-		$body .= '<p class="dwads-muted">' . esc_html__( 'Payments are usually credited within a minute of appearing on the network, and are checked automatically every 5 minutes. Amounts above may lag slightly behind.', 'crypto-banner-ads' ) . '</p>';
+		$body .= '<p><button type="submit" class="dwads-btn">' . esc_html__( 'Check for payment now', 'reza-bitcoin-banner-ad-manager' ) . '</button></p>';
+		$body .= '<p class="dwads-muted">' . esc_html__( 'Payments are usually credited within a minute of appearing on the network, and are checked automatically every 5 minutes. Amounts above may lag slightly behind.', 'reza-bitcoin-banner-ad-manager' ) . '</p>';
 		$body .= '</form>';
 
-		$body .= '<h2>' . esc_html__( 'Top up', 'crypto-banner-ads' ) . '</h2>';
+		$body .= '<h2>' . esc_html__( 'Top up', 'reza-bitcoin-banner-ad-manager' ) . '</h2>';
 
 		// Two ways to pay, in the order most people want them: convert something
 		// else with the provider's widget, or send Bitcoin straight to the address.
 		$widget = self::exchange_widget_html( $banner );
 		if ( '' !== $widget ) {
-			$body .= '<p>' . esc_html__( 'Pay with your cryptocurrency or regular money of choice: the widget converts it and sends it to this address, so there is nothing else to do.', 'crypto-banner-ads' ) . '</p>';
+			$body .= '<p>' . esc_html__( 'Pay with your cryptocurrency or regular money of choice: the widget converts it and sends it to this address, so there is nothing else to do.', 'reza-bitcoin-banner-ad-manager' ) . '</p>';
 			$body .= $widget;
-			$body .= '<p>' . esc_html__( 'Or send Bitcoin straight to the address below.', 'crypto-banner-ads' ) . '</p>';
+			$body .= '<p>' . esc_html__( 'Or send Bitcoin straight to the address below.', 'reza-bitcoin-banner-ad-manager' ) . '</p>';
 		} else {
-			$body .= '<p>' . esc_html__( 'Send Bitcoin to the address below.', 'crypto-banner-ads' ) . '</p>';
+			$body .= '<p>' . esc_html__( 'Send Bitcoin to the address below.', 'reza-bitcoin-banner-ad-manager' ) . '</p>';
 		}
 
 		$body .= '<p class="dwads-address"><code id="dwads-address">' . esc_html( $banner['address'] ) . '</code></p>';
-		$body .= '<p class="dwads-muted">' . esc_html__( 'Anything that arrives is credited within a few minutes of appearing on the network, before confirmation.', 'crypto-banner-ads' ) . '</p>';
-		$body .= '<p><button type="button" class="dwads-btn dwads-btn-secondary" id="dwads-copy" data-address="' . esc_attr( $banner['address'] ) . '">' . esc_html__( 'Copy address', 'crypto-banner-ads' ) . '</button></p>';
-		$body .= '<p><a class="dwads-btn dwads-btn-secondary" href="' . esc_attr( 'bitcoin:' . rawurlencode( $banner['address'] ) ) . '">' . esc_html__( 'Open in wallet', 'crypto-banner-ads' ) . '</a></p>';
+		$body .= '<p class="dwads-muted">' . esc_html__( 'Anything that arrives is credited within a few minutes of appearing on the network, before confirmation.', 'reza-bitcoin-banner-ad-manager' ) . '</p>';
+		$body .= '<p><button type="button" class="dwads-btn dwads-btn-secondary" id="dwads-copy" data-address="' . esc_attr( $banner['address'] ) . '">' . esc_html__( 'Copy address', 'reza-bitcoin-banner-ad-manager' ) . '</button></p>';
+		$body .= '<p><a class="dwads-btn dwads-btn-secondary" href="' . esc_attr( 'bitcoin:' . rawurlencode( $banner['address'] ) ) . '">' . esc_html__( 'Open in wallet', 'reza-bitcoin-banner-ad-manager' ) . '</a></p>';
 
 		$qr_template = DWADS_Settings::qr_template();
 		if ( '' !== $qr_template ) {
 			$qr_url = str_replace( '{ADDRESS}', rawurlencode( $banner['address'] ), $qr_template );
-			$body  .= '<p><img class="dwads-qr" src="' . esc_url( $qr_url ) . '" alt="' . esc_attr__( 'Payment address QR code', 'crypto-banner-ads' ) . '" loading="lazy"></p>';
+			$body  .= '<p><img class="dwads-qr" src="' . esc_url( $qr_url ) . '" alt="' . esc_attr__( 'Payment address QR code', 'reza-bitcoin-banner-ad-manager' ) . '" loading="lazy"></p>';
 		}
 
 
-		$body .= '<h2>' . esc_html__( 'Your banner', 'crypto-banner-ads' ) . '</h2>';
+		$body .= '<h2>' . esc_html__( 'Your banner', 'reza-bitcoin-banner-ad-manager' ) . '</h2>';
 		$body .= '<p><img class="dwads-preview" src="' . esc_url( DWADS_Banners::image_url( $banner ) ) . '" alt="" width="' . (int) $banner['image_w'] . '" height="' . (int) $banner['image_h'] . '"></p>';
 		$body .= '<p class="dwads-muted">' . esc_html( sprintf( '%d × %d px · %s', (int) $banner['image_w'], (int) $banner['image_h'], $banner['status'] ) ) . '</p>';
 		if ( (int) $banner['source_w'] > 0 && ( (int) $banner['source_w'] !== (int) $banner['image_w'] || (int) $banner['source_h'] !== (int) $banner['image_h'] ) ) {
 			$body .= '<p class="dwads-muted">' . esc_html(
 				sprintf(
 					/* translators: 1: width, 2: height, 3: final width, 4: final height */
-					__( 'Uploaded at %1$d×%2$d and fitted to %3$d×%4$d by centre-cropping.', 'crypto-banner-ads' ),
+					__( 'Uploaded at %1$d×%2$d and fitted to %3$d×%4$d by centre-cropping.', 'reza-bitcoin-banner-ad-manager' ),
 					(int) $banner['source_w'],
 					(int) $banner['source_h'],
 					(int) $banner['image_w'],
@@ -806,12 +806,12 @@ final class DWADS_Public_Pages {
 		}
 
 		$body .= '<table class="dwads-table"><tbody>';
-		$body .= '<tr><td>' . esc_html__( 'Destination', 'crypto-banner-ads' ) . '</td><td><a href="' . esc_url( $banner['target_url'] ) . '" rel="nofollow noopener" target="_blank">' . esc_html( wp_trim_words( (string) $banner['target_url'], 12 ) ) . '</a></td></tr>';
+		$body .= '<tr><td>' . esc_html__( 'Destination', 'reza-bitcoin-banner-ad-manager' ) . '</td><td><a href="' . esc_url( $banner['target_url'] ) . '" rel="nofollow noopener" target="_blank">' . esc_html( wp_trim_words( (string) $banner['target_url'], 12 ) ) . '</a></td></tr>';
 		if ( '' !== trim( (string) $banner['alt_text'] ) ) {
-			$body .= '<tr><td>' . esc_html__( 'Alt text', 'crypto-banner-ads' ) . '</td><td>' . esc_html( $banner['alt_text'] ) . '</td></tr>';
+			$body .= '<tr><td>' . esc_html__( 'Alt text', 'reza-bitcoin-banner-ad-manager' ) . '</td><td>' . esc_html( $banner['alt_text'] ) . '</td></tr>';
 		}
 		if ( '' !== trim( (string) $banner['keywords'] ) ) {
-			$body .= '<tr><td>' . esc_html__( 'Keywords', 'crypto-banner-ads' ) . '</td><td>' . esc_html( $banner['keywords'] ) . '</td></tr>';
+			$body .= '<tr><td>' . esc_html__( 'Keywords', 'reza-bitcoin-banner-ad-manager' ) . '</td><td>' . esc_html( $banner['keywords'] ) . '</td></tr>';
 		}
 		$body .= '</tbody></table>';
 
@@ -823,7 +823,7 @@ final class DWADS_Public_Pages {
 			ARRAY_A
 		);
 		if ( $recent ) {
-			$body .= '<h2>' . esc_html__( 'Recent charged clicks', 'crypto-banner-ads' ) . '</h2><table class="dwads-table"><tbody>';
+			$body .= '<h2>' . esc_html__( 'Recent charged clicks', 'reza-bitcoin-banner-ad-manager' ) . '</h2><table class="dwads-table"><tbody>';
 			foreach ( $recent as $click ) {
 				$body .= '<tr><td>' . esc_html( $click['created_at'] ) . ' UTC</td><td>' . esc_html( DWADS_Price::format_btc( (int) $click['sats_charged'] ) ) . '</td></tr>';
 			}
@@ -846,7 +846,7 @@ final class DWADS_Public_Pages {
 		$manage_html = self::page_shell(
 			sprintf(
 				/* translators: %d: banner id */
-				__( 'Banner #%d', 'crypto-banner-ads' ),
+				__( 'Banner #%d', 'reza-bitcoin-banner-ad-manager' ),
 				(int) $banner['id']
 			),
 			$body
@@ -915,7 +915,7 @@ final class DWADS_Public_Pages {
 		';
 		return '<!DOCTYPE html><html ' . get_language_attributes() . '><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">'
 			. '<title>' . esc_html( $title ) . ' · ' . esc_html( $site ) . '</title><style>' . $css . '</style></head><body><div class="dwads-wrap">'
-			. '<div class="dwads-brand"><span>' . esc_html( $site ) . '</span><a href="' . esc_url( $home ) . '">← ' . esc_html__( 'Back to the site', 'crypto-banner-ads' ) . '</a></div>'
+			. '<div class="dwads-brand"><span>' . esc_html( $site ) . '</span><a href="' . esc_url( $home ) . '">← ' . esc_html__( 'Back to the site', 'reza-bitcoin-banner-ad-manager' ) . '</a></div>'
 			. '<div class="dwads-card"><h1>' . esc_html( $title ) . '</h1>' . $body . '</div>'
 			. self::credit_html()
 			. self::widget_connector_html()

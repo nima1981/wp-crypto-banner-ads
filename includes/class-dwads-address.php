@@ -1,6 +1,6 @@
 <?php
 /**
- * Crypto Banner Ads
+ * Reza Bitcoin Banner Ad Manager
  *
  * Cookie-free, account-free paid banner ads. One watch-only payment address
  * per banner, pay-per-click balances, and a rotating placement snippet.
@@ -62,7 +62,7 @@ final class DWADS_Address {
 		try {
 			$hash = self::hash160( $pub_bytes );
 		} catch ( RuntimeException $e ) {
-			return new WP_Error( 'dwads_ripemd', __( 'This server cannot derive payment addresses because PHP is missing RIPEMD160 (OpenSSL legacy). Ask your host to enable the hash extension with ripemd160.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_ripemd', __( 'This server cannot derive payment addresses because PHP is missing RIPEMD160 (OpenSSL legacy). Ask your host to enable the hash extension with ripemd160.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 		switch ( $type ) {
 			case 'p2pkh':
@@ -77,6 +77,6 @@ final class DWADS_Address {
 			case 'p2wpkh':
 				return DWADS_Bech32::encodeSegwit( $testnet ? 'tb' : 'bc', 0, $hash );
 		}
-		return new WP_Error( 'dwads_addr_type', __( 'Unknown address type.', 'crypto-banner-ads' ) );
+		return new WP_Error( 'dwads_addr_type', __( 'Unknown address type.', 'reza-bitcoin-banner-ad-manager' ) );
 	}
 }

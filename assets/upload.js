@@ -1,4 +1,4 @@
-/* Crypto Banner Ads - upload page helpers.
+/* Reza Bitcoin Banner Ad Manager - upload page helpers.
  *
  * One job: let an advertiser drop several banner files at once and have each
  * one land in its own row, grouped by size, so they only fill in the links.

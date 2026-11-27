@@ -1,6 +1,6 @@
 <?php
 /**
- * Crypto Banner Ads
+ * Reza Bitcoin Banner Ad Manager
  *
  * Cookie-free, account-free paid banner ads. One watch-only payment address
  * per banner, pay-per-click balances, and a rotating placement snippet.
@@ -71,7 +71,7 @@ final class DWADS_Plugin {
 	 * @return void
 	 */
 	public static function load_textdomain() {
-		load_plugin_textdomain( 'crypto-banner-ads', false, dirname( plugin_basename( DWADS_FILE ) ) . '/languages' );
+		load_plugin_textdomain( 'reza-bitcoin-banner-ad-manager', false, dirname( plugin_basename( DWADS_FILE ) ) . '/languages' );
 	}
 
 	/**
@@ -81,7 +81,7 @@ final class DWADS_Plugin {
 	 * @return array
 	 */
 	public static function action_links( $links ) {
-		$links[] = '<a href="' . esc_url( admin_url( 'admin.php?page=dwads-settings' ) ) . '">' . esc_html__( 'Settings', 'crypto-banner-ads' ) . '</a>';
+		$links[] = '<a href="' . esc_url( admin_url( 'admin.php?page=dwads-settings' ) ) . '">' . esc_html__( 'Settings', 'reza-bitcoin-banner-ad-manager' ) . '</a>';
 		return $links;
 	}
 
@@ -95,11 +95,11 @@ final class DWADS_Plugin {
 			return;
 		}
 		if ( ! DWADS_BigInt::available() ) {
-			echo '<div class="notice notice-error"><p><strong>Crypto Banner Ads:</strong> ' . esc_html__( 'this server has neither the GMP nor the BCMath PHP extension, so payment addresses cannot be derived. Ask your host to enable one of them.', 'crypto-banner-ads' ) . '</p></div>';
+			echo '<div class="notice notice-error"><p><strong>Reza Bitcoin Banner Ad Manager:</strong> ' . esc_html__( 'this server has neither the GMP nor the BCMath PHP extension, so payment addresses cannot be derived. Ask your host to enable one of them.', 'reza-bitcoin-banner-ad-manager' ) . '</p></div>';
 			return;
 		}
 		if ( ! in_array( 'ripemd160', hash_algos(), true ) ) {
-			echo '<div class="notice notice-error"><p><strong>Crypto Banner Ads:</strong> ' . esc_html__( 'RIPEMD160 is missing from this PHP build, so addresses cannot be derived. Ask your host to enable the hash extension with ripemd160 support.', 'crypto-banner-ads' ) . '</p></div>';
+			echo '<div class="notice notice-error"><p><strong>Reza Bitcoin Banner Ad Manager:</strong> ' . esc_html__( 'RIPEMD160 is missing from this PHP build, so addresses cannot be derived. Ask your host to enable the hash extension with ripemd160 support.', 'reza-bitcoin-banner-ad-manager' ) . '</p></div>';
 		}
 	}
 

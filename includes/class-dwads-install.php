@@ -1,6 +1,6 @@
 <?php
 /**
- * Crypto Banner Ads
+ * Reza Bitcoin Banner Ad Manager
  *
  * Cookie-free, account-free paid banner ads. One watch-only payment address
  * per banner, pay-per-click balances, and a rotating placement snippet.
@@ -235,7 +235,7 @@ final class DWADS_Install {
 		}
 		$htaccess = $dir . '/.htaccess';
 		if ( ! file_exists( $htaccess ) ) {
-			$rules = "# Crypto Banner Ads: never execute uploaded files.\n"
+			$rules = "# Reza Bitcoin Banner Ad Manager: never execute uploaded files.\n"
 				. "<IfModule mod_authz_core.c>\n"
 				. "\t<FilesMatch \"\\.(php|phtml|phar|php[0-9])$\">\n"
 				. "\t\tRequire all denied\n"

@@ -1,4 +1,4 @@
-# Crypto Banner Ads
+# Reza Bitcoin Banner Ad Manager
 
 A self-contained WordPress plugin for **cookie-free, account-free paid banner ads**.
 
@@ -28,9 +28,9 @@ The plugin warns you on the Plugins screen if a requirement is missing.
 
 ## Install
 
-1. Copy the `crypto-banner-ads` folder to `wp-content/plugins/`.
-2. Activate **Crypto Banner Ads**.
-3. Go to **Crypto Ads → Settings**.
+1. Copy the `reza-bitcoin-banner-ad-manager` folder to `wp-content/plugins/`.
+2. Activate **Reza Bitcoin Banner Ad Manager**.
+3. Go to **Reza Ads → Settings**.
 
 ### One-time setup checklist
 
@@ -50,7 +50,7 @@ The plugin warns you on the Plugins screen if a requirement is missing.
    or the **Banner Ad Slot** widget, or paste the raw snippet from the settings page (works with page caching and with themes that ignore shortcodes):
 
    ```html
-   <script async src="https://example.com/wp-content/plugins/crypto-banner-ads/assets/dwads.js"></script>
+   <script async src="https://example.com/wp-content/plugins/reza-bitcoin-banner-ad-manager/assets/dwads.js"></script>
    <div data-dwads-slot="300x250" data-dwads-api="https://example.com/wp-json/dwads/v1/serve"></div>
    ```
 
@@ -91,7 +91,7 @@ Address type follows the key: `zpub` derives native segwit (bc1…), `ypub` deri
 
 ### Verify before you rely on it
 
-1. Save the key. The settings page then prints the **next address** it will hand out, and **Crypto Ads → Diagnostics** lists the next five.
+1. Save the key. The settings page then prints the **next address** it will hand out, and **Reza Ads → Diagnostics** lists the next five.
 2. Compare those with the wallet's own receive addresses (Sparrow/Electrum: Addresses tab). Identical = correct key and correct path. Different = stop, fix the key or the path, do not upload banners yet.
 3. Create one test banner, send a small payment, press **Check for payment now** on its management page, and confirm the balance moves and the coins appear in your wallet.
 4. Sweep that test amount once and confirm the advertiser-facing balance does **not** change. That is the whole sweep-proof design in one check.
@@ -163,7 +163,7 @@ banner balance (sats) = sats_received − sats_spent
   ```
 
   Two simultaneous clicks can never push a balance negative.
-- **Crypto Ads → Diagnostics → Rebuild balances from history** recomputes both totals from the ledger tables.
+- **Reza Ads → Diagnostics → Rebuild balances from history** recomputes both totals from the ledger tables.
 
 ---
 
@@ -238,7 +238,7 @@ The plugin talks to a few third-party services. They see a visitor's IP address 
 ## Files
 
 ```
-crypto-banner-ads.php              bootstrap, autoload of includes
+reza-bitcoin-banner-ad-manager.php              bootstrap, autoload of includes
 includes/class-dwads-bigint.php      decimal big-int maths (GMP or BCMath)
 includes/class-dwads-base58.php      Base58Check
 includes/class-dwads-bech32.php      Bech32 (segwit addresses)
@@ -269,7 +269,7 @@ Algorithm sanity: the secp256k1, BIP32 and address code was validated against BI
 ## Troubleshooting: settings that will not save
 
 1. **Does a “Settings saved” banner appear after clicking Save?** If not, the POST never reached the plugin — the values were never sent. Look at the Network tab: a blocked request (mixed content, CSP), a redirect to a different hostname (www vs non-www, http vs https), or WordPress’s “link you followed has expired” page (nonce) all mean the same thing.
-2. **Crypto Ads → Diagnostics → Test settings write.** This writes and reads back a timestamp. If it fails, the database user cannot write to `wp_options`, or an object cache is stuck; if it passes, the database is fine and the problem is the form/nonce path above.
+2. **Reza Ads → Diagnostics → Test settings write.** This writes and reads back a timestamp. If it fails, the database user cannot write to `wp_options`, or an object cache is stuck; if it passes, the database is fine and the problem is the form/nonce path above.
 3. **Deleting the plugin folder does not reset it.** WordPress only runs `uninstall.php` when you delete the plugin from the Plugins screen while it is inactive. Replacing the folder over FTP leaves every setting, table and balance in place — including “Delete all banner data when the plugin is uninstalled”, which is stored, not defaulted.
 
 ---
@@ -387,7 +387,7 @@ Balances are tracked per **address**, not per banner. Deleting the plugin data d
 To start clean you do **not** need a new seed. Any one of these works:
 
 1. **A different account.** Export the key of another account from the same wallet (e.g. the next `m/84'/0'/<n>`). Different address space, same seed, same backup.
-2. **A higher starting index.** Crypto Ads → Diagnostics → *Start the next banner at index* → set something above every index used before (say 1000). Then *Check if the next address is unused* and confirm it reports no history. This is the cheap option when you keep one account.
+2. **A higher starting index.** Reza Ads → Diagnostics → *Start the next banner at index* → set something above every index used before (say 1000). Then *Check if the next address is unused* and confirm it reports no history. This is the cheap option when you keep one account.
 3. **A new wallet or seed**, if you want the old funds and the new campaign to be unrelated in every way.
 
 The plugin now says this in three places: under the wallet-key field, in the wallet help panel, and on the Diagnostics screen where the index can be changed. Raising the index can never go below an index already used by an existing banner — the form refuses it.
@@ -456,7 +456,7 @@ its own funding, exactly like any other size.
 Settings → Display → **Show a small credit line on the plugin's own pages**
 prints one quiet line:
 
-> Powered by [Crypto Banner Ads](https://github.com/nima1981/wp-crypto-banner-ads) from [Reza Consulting](https://reza.consulting)
+> Powered by [Reza Bitcoin Banner Ad Manager](https://github.com/nima1981/wp-reza-bitcoin-banner-ad-manager) from [Reza Consulting](https://reza.consulting)
 
 It appears **only where the plugin itself is the subject**:
 

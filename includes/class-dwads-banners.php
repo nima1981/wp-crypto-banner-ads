@@ -1,6 +1,6 @@
 <?php
 /**
- * Crypto Banner Ads
+ * Reza Bitcoin Banner Ad Manager
  *
  * Cookie-free, account-free paid banner ads. One watch-only payment address
  * per banner, pay-per-click balances, and a rotating placement snippet.
@@ -226,7 +226,7 @@ final class DWADS_Banners {
 		}
 		$path = trailingslashit( $uploads['basedir'] ) . 'dwads';
 		if ( ! wp_mkdir_p( $path ) ) {
-			return new WP_Error( 'dwads_uploads', __( 'The uploads folder could not be created.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_uploads', __( 'The uploads folder could not be created.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 		return array(
 			'path' => $path,
@@ -277,20 +277,20 @@ final class DWADS_Banners {
 	 */
 	public static function sanitize_target_url( $url ) {
 		if ( ! is_scalar( $url ) ) {
-			return new WP_Error( 'dwads_target', __( 'Use a full https:// link for the banner destination.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_target', __( 'Use a full https:// link for the banner destination.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 		$url = trim( (string) $url );
 		if ( '' === $url ) {
-			return new WP_Error( 'dwads_target', __( 'A destination link is required for every banner.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_target', __( 'A destination link is required for every banner.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 		$clean = esc_url_raw( $url, array( 'https' ) );
 		if ( ! $clean ) {
-			return new WP_Error( 'dwads_target', __( 'Use a full https:// link for the banner destination.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_target', __( 'Use a full https:// link for the banner destination.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 		$scheme = strtolower( (string) wp_parse_url( $clean, PHP_URL_SCHEME ) );
 		$host   = (string) wp_parse_url( $clean, PHP_URL_HOST );
 		if ( 'https' !== $scheme || '' === $host ) {
-			return new WP_Error( 'dwads_target', __( 'Use a full https:// link for the banner destination.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_target', __( 'Use a full https:// link for the banner destination.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 		return $clean;
 	}
@@ -311,7 +311,7 @@ final class DWADS_Banners {
 		$w = (int) $w;
 		$h = (int) $h;
 		if ( $w <= 0 || $h <= 0 ) {
-			return new WP_Error( 'dwads_upload_dims', __( 'The image has no usable dimensions.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_upload_dims', __( 'The image has no usable dimensions.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 
 		$ratio      = $w / $h;
@@ -334,7 +334,7 @@ final class DWADS_Banners {
 		}
 
 		if ( ! $best ) {
-			return new WP_Error( 'dwads_upload_dims', __( 'No banner sizes are configured.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_upload_dims', __( 'No banner sizes are configured.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 
 		$target_ratio = (int) $best['w'] / (int) $best['h'];
@@ -349,7 +349,7 @@ final class DWADS_Banners {
 				'dwads_upload_dims',
 				sprintf(
 					/* translators: 1: width, 2: height, 3: closest width, 4: closest height, 5: crop percentage, 6: allowed sizes */
-					__( 'This image is %1$d×%2$d. The closest allowed size is %3$d×%4$d, but fitting it would crop about %5$d%% away. Please export the banner at one of: %6$s.', 'crypto-banner-ads' ),
+					__( 'This image is %1$d×%2$d. The closest allowed size is %3$d×%4$d, but fitting it would crop about %5$d%% away. Please export the banner at one of: %6$s.', 'reza-bitcoin-banner-ad-manager' ),
 					$w,
 					$h,
 					(int) $best['w'],
@@ -428,24 +428,24 @@ final class DWADS_Banners {
 	 */
 	public static function handle_uploaded_file( $file, $allow_sizes ) {
 		if ( ! is_array( $file ) || empty( $file['tmp_name'] ) || ! isset( $file['error'] ) ) {
-			return new WP_Error( 'dwads_upload', __( 'The file was not uploaded correctly.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_upload', __( 'The file was not uploaded correctly.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 		if ( UPLOAD_ERR_OK !== (int) $file['error'] ) {
-			return new WP_Error( 'dwads_upload', __( 'The upload failed. Large images are rejected; try again with a smaller file.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_upload', __( 'The upload failed. Large images are rejected; try again with a smaller file.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 		if ( ! is_uploaded_file( $file['tmp_name'] ) ) {
-			return new WP_Error( 'dwads_upload', __( 'The file was not uploaded correctly.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_upload', __( 'The file was not uploaded correctly.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 
 		$max_kb = max( 16, (int) DWADS_Settings::get( 'max_upload_kb', 512 ) );
 		if ( (int) filesize( $file['tmp_name'] ) > $max_kb * 1024 ) {
 			/* translators: %d: maximum kilobytes */
-			return new WP_Error( 'dwads_upload_size', sprintf( __( 'Images must be smaller than %d KB.', 'crypto-banner-ads' ), $max_kb ) );
+			return new WP_Error( 'dwads_upload_size', sprintf( __( 'Images must be smaller than %d KB.', 'reza-bitcoin-banner-ad-manager' ), $max_kb ) );
 		}
 
 		$info = @getimagesize( $file['tmp_name'] ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 		if ( ! $info || empty( $info['mime'] ) ) {
-			return new WP_Error( 'dwads_upload_type', __( 'That file is not a readable image.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_upload_type', __( 'That file is not a readable image.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 		$w = (int) $info[0];
 		$h = (int) $info[1];
@@ -459,7 +459,7 @@ final class DWADS_Banners {
 		if ( ! isset( $allow_sizes[ $w . 'x' . $h ] ) ) {
 			if ( ! DWADS_Settings::get( 'auto_fit_uploads', 1 ) ) {
 				/* translators: %s: list of allowed sizes */
-				return new WP_Error( 'dwads_upload_dims', sprintf( __( 'Images must be one of these exact sizes: %s.', 'crypto-banner-ads' ), implode( ', ', array_keys( $allow_sizes ) ) ) );
+				return new WP_Error( 'dwads_upload_dims', sprintf( __( 'Images must be one of these exact sizes: %s.', 'reza-bitcoin-banner-ad-manager' ), implode( ', ', array_keys( $allow_sizes ) ) ) );
 			}
 			$target = self::nearest_size( $w, $h, $allow_sizes );
 			if ( is_wp_error( $target ) ) {
@@ -469,7 +469,7 @@ final class DWADS_Banners {
 
 		$allowed_mimes = array( 'image/jpeg', 'image/png', 'image/webp', 'image/gif' );
 		if ( ! in_array( $info['mime'], $allowed_mimes, true ) ) {
-			return new WP_Error( 'dwads_upload_mime', __( 'Only JPEG, PNG, WebP or GIF images are accepted. Animated GIFs are flattened.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_upload_mime', __( 'Only JPEG, PNG, WebP or GIF images are accepted. Animated GIFs are flattened.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 
 		$target_mime = ( 'image/gif' === $info['mime'] ) ? 'image/png' : $info['mime'];
@@ -481,7 +481,7 @@ final class DWADS_Banners {
 
 		$editor = wp_get_image_editor( $file['tmp_name'] );
 		if ( is_wp_error( $editor ) ) {
-			return new WP_Error( 'dwads_upload_editor', __( 'This server could not process the image (GD or Imagick is required).', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_upload_editor', __( 'This server could not process the image (GD or Imagick is required).', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 		$quality = (int) apply_filters( 'dwads_editor_quality', 90 );
 		$editor->set_quality( $quality );
@@ -491,7 +491,7 @@ final class DWADS_Banners {
 			// whatever sticks out. No distortion, at most a sliver lost.
 			$resized = $editor->resize( (int) $target['w'], (int) $target['h'], true );
 			if ( is_wp_error( $resized ) ) {
-				return new WP_Error( 'dwads_upload_resize', __( 'The image could not be resized to the nearest banner size.', 'crypto-banner-ads' ) );
+				return new WP_Error( 'dwads_upload_resize', __( 'The image could not be resized to the nearest banner size.', 'reza-bitcoin-banner-ad-manager' ) );
 			}
 			// Downscaling softens edges; a light sharpen pass puts some of that
 			// back without looking crunchy.
@@ -510,14 +510,14 @@ final class DWADS_Banners {
 		// appended to the original file.
 		$saved = $editor->save( $path, $target_mime );
 		if ( is_wp_error( $saved ) ) {
-			return new WP_Error( 'dwads_upload_save', __( 'The image could not be stored. WebP may be unsupported on this server; try PNG.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_upload_save', __( 'The image could not be stored. WebP may be unsupported on this server; try PNG.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 
 		$saved_path = isset( $saved['path'] ) ? $saved['path'] : $path;
 		$check      = @getimagesize( $saved_path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 		if ( ! $check || (int) $check[0] !== (int) $target['w'] || (int) $check[1] !== (int) $target['h'] ) {
 			wp_delete_file( $saved_path );
-			return new WP_Error( 'dwads_upload_dims', __( 'The image could not be kept at its exact size.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_upload_dims', __( 'The image could not be kept at its exact size.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 		@chmod( $saved_path, 0644 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged,WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- WP_Filesystem is not available in this upload path
 
@@ -544,7 +544,7 @@ final class DWADS_Banners {
 
 		$image = isset( $args['image'] ) && is_array( $args['image'] ) ? $args['image'] : null;
 		if ( ! $image || empty( $image['file'] ) ) {
-			return new WP_Error( 'dwads_no_image', __( 'No image was processed.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_no_image', __( 'No image was processed.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 
 		$target = self::sanitize_target_url( isset( $args['target_url'] ) ? $args['target_url'] : '' );
@@ -618,7 +618,7 @@ final class DWADS_Banners {
 
 		self::delete_file( $image['file'] );
 		DWADS_Log::add( 'Banner insert failed: ' . (string) $wpdb->last_error );
-		return new WP_Error( 'dwads_db', __( 'The banner could not be saved.', 'crypto-banner-ads' ) );
+		return new WP_Error( 'dwads_db', __( 'The banner could not be saved.', 'reza-bitcoin-banner-ad-manager' ) );
 	}
 
 	/**
@@ -677,7 +677,7 @@ final class DWADS_Banners {
 
 		$result = $wpdb->update( $wpdb->prefix . 'dwads_banners', $fields, array( 'id' => (int) $id ), $formats, array( '%d' ) );
 		if ( false === $result ) {
-			return new WP_Error( 'dwads_db', __( 'The banner could not be updated.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_db', __( 'The banner could not be updated.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 		return true;
 	}
@@ -692,7 +692,7 @@ final class DWADS_Banners {
 	public static function set_status( $id, $status ) {
 		global $wpdb;
 		if ( ! in_array( $status, self::statuses(), true ) ) {
-			return new WP_Error( 'dwads_status', __( 'Unknown status.', 'crypto-banner-ads' ) );
+			return new WP_Error( 'dwads_status', __( 'Unknown status.', 'reza-bitcoin-banner-ad-manager' ) );
 		}
 		$fields = array(
 			'status'     => $status,
@@ -896,7 +896,7 @@ final class DWADS_Banners {
 		}
 		$url = self::manage_url_for( $banner );
 		if ( '' === $url ) {
-			$url = __( '(Management link unavailable. Contact the site owner with your banner ID.)', 'crypto-banner-ads' );
+			$url = __( '(Management link unavailable. Contact the site owner with your banner ID.)', 'reza-bitcoin-banner-ad-manager' );
 		}
 		$tokens = array(
 			'{SITE_NAME}' => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
