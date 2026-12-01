@@ -456,7 +456,7 @@ its own funding, exactly like any other size.
 Settings → Display → **Show a small credit line on the plugin's own pages**
 prints one quiet line:
 
-> Powered by [Reza Bitcoin Banner Ad Manager](https://github.com/nima1981/wp-reza-bitcoin-banner-ad-manager) from [Reza Consulting](https://reza.consulting)
+> Powered by [Reza Bitcoin Banner Ad Manager](https://github.com/nima1981/wp-crypto-banner-ads) from [Reza Consulting](https://reza.consulting)
 
 It appears **only where the plugin itself is the subject**:
 

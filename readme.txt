@@ -47,7 +47,7 @@ The plugin is paranoid by default because that is how the site owner stays safe:
 
 **Developer friendly**
 
-* Source on GitHub: `https://github.com/nima1981/wp-reza-bitcoin-banner-ad-manager`
+* Source on GitHub: `https://github.com/nima1981/wp-crypto-banner-ads`
 * GPL v2 or later, plain readable PHP, WordPress coding conventions, text domain `dwads`.
 
 = Requirements =
