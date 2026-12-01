@@ -3,7 +3,7 @@
  * Plugin Name:       Reza Bitcoin Banner Ad Manager
  * Plugin URI:        https://reza.consulting/reza-bitcoin-banner-ad-manager/
  * Description:       Cookie-free, account-free banner ads paid in Bitcoin: watch-only address per banner, pay-per-click balances, empty slots when unfunded.
- * Version:           1.10.0
+ * Version:           1.10.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Reza Consulting Inc.
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DWADS_VERSION', '1.10.0' );
+define( 'DWADS_VERSION', '1.10.1' );
 define( 'DWADS_FILE', __FILE__ );
 define( 'DWADS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DWADS_URL', plugin_dir_url( __FILE__ ) );

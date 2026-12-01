@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.1
+- **WordPress.org review compliance (round 1).** Credit line is now strictly opt-in: the setting default and the runtime fallback are both off, and a one-time upgrade migration turns it off for sites that never explicitly stored the option. The management "Check for payment now" refresh now requires a per-banner nonce (previously token-authenticated only). The QR image template is validated as a real URL with `{ADDRESS}` allowed once, rejecting markup/scripts/control chars. Admin Top-up page copy now states clearly that mempool.space payment checks are always active (required, governed by mempool.space's own terms/privacy) while the widget/QR providers remain opt-in. readme "What data is sent where?" now links directly to mempool.space Terms of Service and Privacy Policy.
+
+## 1.10.0
+
 ## 1.10.0
 - **Renamed “Crypto Banner Ads” → “Reza Bitcoin Banner Ad Manager”** so the plugin name is distinctive rather than a generic description (WordPress.org review requirement). Plugin header, readme title, admin page headings, credit line and LICENSE updated. Admin menu label shortened to “Reza Ads”. Internal identifiers (class prefixes, DB/option prefixes, `@package` tags) intentionally unchanged — no data migration.
 

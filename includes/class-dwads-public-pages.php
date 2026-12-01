@@ -64,7 +64,7 @@ final class DWADS_Public_Pages {
 	 * @return string
 	 */
 	public static function credit_html() {
-		if ( ! DWADS_Settings::get( 'credit_enabled', 1 ) ) {
+		if ( ! DWADS_Settings::get( 'credit_enabled', 0 ) ) {
 			return '';
 		}
 
@@ -350,6 +350,14 @@ final class DWADS_Public_Pages {
 		if ( ! $banner || (int) $banner['id'] !== $id ) {
 			wp_safe_redirect( home_url( '/' ), 302 );
 			exit;
+		}
+
+		// The management token authenticates the banner owner, but the state-
+		// changing refresh POST must also carry a valid nonce (WordPress.org
+		// guideline on permission_callback / CSRF for REST-style state changes).
+		if ( ! isset( $_POST['dwads_manage_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( (string) $_POST['dwads_manage_nonce'] ) ), 'dwads_manage_' . (int) $banner['id'] . '_' . $token ) ) {
+			self::redirect( self::manage_url( $id, $token ), array( 'dwads_msg' => 'unknown' ) );
+			return;
 		}
 
 		$manage_url = self::manage_url( $id, $token );
@@ -760,6 +768,7 @@ final class DWADS_Public_Pages {
 		$body .= '<input type="hidden" name="do" value="refresh">';
 		$body .= '<input type="hidden" name="banner_id" value="' . (int) $banner['id'] . '">';
 		$body .= '<input type="hidden" name="banner_token" value="' . esc_attr( $token ) . '">';
+		$body .= wp_nonce_field( 'dwads_manage_' . (int) $banner['id'] . '_' . $token, 'dwads_manage_nonce', true, false );
 		$body .= '<p><button type="submit" class="dwads-btn">' . esc_html__( 'Check for payment now', 'reza-bitcoin-banner-ad-manager' ) . '</button></p>';
 		$body .= '<p class="dwads-muted">' . esc_html__( 'Payments are usually credited within a minute of appearing on the network, and are checked automatically every 5 minutes. Amounts above may lag slightly behind.', 'reza-bitcoin-banner-ad-manager' ) . '</p>';
 		$body .= '</form>';

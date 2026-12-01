@@ -4,7 +4,7 @@ Tags: banner ads, advertising, bitcoin, pay per click, monetization
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.10.0
+Stable tag: 1.10.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,7 +95,10 @@ The plugin is deliberately strict. A click only bills after the banner was actua
 
 = What data is sent where? =
 
-* **mempool.space** — the plugin asks the public API for the current BTC/USD price and to check the status of payments to the banners' addresses. The site's home URL is sent in the User-Agent, and only public chain data for the watch-only addresses it derives is read. mempool.space publishes its own terms and privacy policy (see https://mempool.space/about).
+* **mempool.space** — the plugin asks the public API for the current BTC/USD price and to check the status of payments to the banners' addresses. The site's home URL is sent in the User-Agent header, and only public chain data for the watch-only addresses it derives is read (no private keys ever leave the server). This is the core payment-confirmation service the plugin runs on: without it a banner's balance could not be checked, so it is always active and is required for the plugin to function. mempool.space is a third-party service with its own terms and privacy policy:
+  - Terms of Service: https://mempool.space/terms
+  - Privacy Policy: https://mempool.space/privacy
+  - The plugin sends: the site's home URL (in the User-Agent), the banner's public payment address, and periodic requests to that address's public mempool data. No visitor browsing data, cookies, or personally identifying information is sent.
 * **QR code service** (configurable, optional, off by default — `api.qrserver.com`) — generates the payment QR image shown to advertisers when the site owner enables external top-up services.
 * **Swap widget** (optional, off by default) — if you enable it, the provider's widget URL renders in the advertiser's payment area so they can pay in other coins or fiat; the provider's own page handles the conversion and has its own terms and privacy policy (e.g. ChangeNOW: https://changenow.io/terms-of-use, https://changenow.io/privacy-policy).
 

@@ -553,6 +553,7 @@ final class DWADS_Admin {
 		echo self::wallet_help_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 		echo '<h2 class="title">' . esc_html__( 'Top-up page', 'reza-bitcoin-banner-ad-manager' ) . '</h2>';
+		echo '<p class="description">' . esc_html__( 'Payment confirmations are always checked against the public mempool.space API (required for balances to be credited); that request sends the site home URL in the User-Agent and the banner\'s public address, and is governed by mempool.space\'s own terms and privacy policy. The optional controls below add third-party providers for payment methods and the QR image — those are opt-in.', 'reza-bitcoin-banner-ad-manager' ) . '</p>';
 		echo '<table class="form-table" role="presentation">';
 		self::field_checkbox(
 			'allow_external_topup',
@@ -775,11 +776,26 @@ final class DWADS_Admin {
 		// esc_url_raw (which would strip the braces).
 		$qr = trim( $scalar( 'qr_service', '' ) );
 		if ( '' !== $qr && 0 !== strcasecmp( $qr, 'none' ) ) {
-			if ( ! preg_match( '#^https?://#i', $qr ) ) {
+			// The template may contain exactly one {ADDRESS} placeholder, so it cannot
+			// pass through esc_url_raw (which strips the braces). Instead we validate
+			// it as an http(s) URL and strip markup/scripts/control chars while
+			// preserving the placeholder.
+			$placeholder = '{ADDRESS}';
+			if ( substr_count( $qr, $placeholder ) > 1 ) {
+				$errors[] = __( 'The QR image template may contain the {ADDRESS} placeholder only once. The previous value was kept.', 'reza-bitcoin-banner-ad-manager' );
+				$qr       = (string) $current['qr_service'];
+			} elseif ( ! preg_match( '#^https?://#i', $qr ) ) {
 				$errors[] = __( 'The QR image template must start with http:// or https://. The previous value was kept.', 'reza-bitcoin-banner-ad-manager' );
 				$qr       = (string) $current['qr_service'];
 			} else {
-				$qr = preg_replace( '/[\x00-\x1f\x7f"\']/', '', $qr );
+				$probe = str_replace( $placeholder, 'x', $qr );
+				$probe = preg_replace( '/[\x00-\x20\x7f"\'<>\\\\]/', '', $probe );
+				if ( ! wp_http_validate_url( $probe ) ) {
+					$errors[] = __( 'The QR image template is not a valid URL. The previous value was kept.', 'reza-bitcoin-banner-ad-manager' );
+					$qr       = (string) $current['qr_service'];
+				} else {
+					$qr = preg_replace( '/[\x00-\x1f\x7f"\'<>\\\\]/', '', $qr );
+				}
 			}
 		}
 		$new['qr_service'] = $qr;

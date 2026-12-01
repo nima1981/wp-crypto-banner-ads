@@ -84,6 +84,18 @@ final class DWADS_Install {
 			update_option( 'dwads_schema_version', self::SCHEMA );
 			flush_rewrite_rules( false );
 		}
+		// WordPress.org privacy guideline: the credit line is opt-in only. Earlier
+		// releases used a default-on credit for sites that never stored the option,
+		// so force it off once on upgrade (a site that explicitly re-enabled it is
+		// a deliberate opt-in and is left alone).
+		if ( false === get_option( 'dwads_credit_migrated' ) ) {
+			$settings = get_option( 'dwads_settings' );
+			if ( is_array( $settings ) && ! array_key_exists( 'credit_enabled', $settings ) ) {
+				$settings['credit_enabled'] = 0;
+				update_option( 'dwads_settings', $settings );
+			}
+			update_option( 'dwads_credit_migrated', 1 );
+		}
 		if ( ! wp_next_scheduled( 'dwads_cron_poll' ) ) {
 			DWADS_Payments::schedule();
 		}
